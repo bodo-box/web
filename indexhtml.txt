@@ -653,9 +653,16 @@ setTimeout(lewatiIntro, 3000);
           <option>QRIS - Scan di langkah berikutnya</option>
           <option>E-Wallet - DANA / OVO / GoPay 082125431779</option>
           <option>COD / Bayar di Tempat (Khusus Bogor)</option>
-        </select><label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBukti"
-          class="input"><button class="btnp" onclick="kirimIklan()">KIRIM PENGAJUAN KE ADMIN →</button>
-        <p id="statusIklan" style="font-size:11px;text-align:center;margin-top:8px;"></p>
+        </select><label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBukti" class="input">
+<div style="background:#fff; padding:14px; border-radius:12px; text-align:center; margin-top:12px;">
+<p style="margin:0 0 8px; font-weight:700; color:#0a1a12;">SCAN QRIS DI SINI</p>
+<img src="qris.jpeg" style="width:220px; max-width:100%; border-radius:8px;">
+<p style="margin:8px 0 0; font-size:13px; color:#333;">Bengong.id, Elektronik</p>
+<a href="qris.jpeg" download="qris.jpeg" style="display:inline-block; margin-top:10px; background:#0a1a12; color:#fff; padding:10px 18px; border-radius:10px; font-weight:700; text-decoration:none;">⬇ DOWNLOAD QRIS</a>
+<p style="margin:6px 0 0; font-size:12px; color:#666;">Kalo di HP susah scan, download dulu aja bro</p>
+</div>
+<button class="btnp" onclick="kirimIklan()">KIRIM PENGAJUAN KE ADMIN →</button>
+<p id="statusIklan" style="font-size:11px;text-align:center;margin-top:8px;"></p>
       </div>
       <div class="ad-box" style="padding:0;overflow:hidden;border-radius:10px;max-width:300px;margin:0 auto"><a href="https://wa.me/6282125431779" target="_blank"><img src="https://i.ibb.co.com/HTCzCVDC/sz3.jpg" style="width:100%;height:auto;display:block" alt="Iklan Bodo-Box"></a></div>
       <div class="ad-box" style="padding:0;overflow:hidden;border-radius:10px;margin:0 12px"><a href="https://wa.me/6282125431779" target="_blank"><img src="https://i.ibb.co.com/PvzYJqg5/sz2.jpg" style="width:100%;height:auto;display:block" alt="Iklan 4"></a></div>
@@ -1168,7 +1175,41 @@ function renderProduk() {
 
     // ===== IKLAN =====
     function pilihIklan(judul, harga) { document.getElementById('formIklan').style.display = 'block'; document.getElementById('judulPilihan').innerText = judul; document.getElementById('hargaPilihan').innerText = harga; document.getElementById('formIklan').scrollIntoView({ behavior: 'smooth' }); }
-    function kirimIklan() { if (!document.getElementById('ikNama').value || !document.getElementById('ikWA').value) { alert('Isi Nama Usaha & WA dulu bro!'); return; } document.getElementById('statusIklan').innerText = '✅ Pengajuan terkirim! Tunggu konfirmasi Admin via WA.'; }
+    async function kirimIklan() {
+  var nama = document.getElementById('ikNama').value;
+  var wa = document.getElementById('ikWA').value;
+  var status = document.getElementById('statusIklan');
+  if (!nama || !wa) { alert('Isi Nama Usaha & WA dulu bro!'); return; }
+  status.innerText = '⏳ Lagi ngirim ke Admin...';
+  var fd = new FormData();
+  fd.append('nama_usaha', nama);
+  fd.append('wa', wa);
+  fd.append('link', document.getElementById('ikLink').value);
+  fd.append('tanggal', document.getElementById('ikTgl').value);
+  fd.append('paket', document.getElementById('judulPilihan').innerText);
+  fd.append('harga', document.getElementById('hargaPilihan').innerText);
+  fd.append('pembayaran', document.getElementById('ikBayar').value);
+  async function fileKeBase64(file){
+  return new Promise(res => {
+    var r = new FileReader();
+    r.onload = () => res(r.result);
+    r.readAsDataURL(file);
+  });
+}
+var _logoEl = [...document.querySelectorAll('#ikFile')].find(e => e.files[0]);
+var _buktiEl = [...document.querySelectorAll('#ikBukti')].find(e => e.files[0]);
+if (_logoEl) fd.append('logo_base64', await fileKeBase64(_logoEl.files[0]));
+if (_buktiEl) fd.append('bukti_base64', await fileKeBase64(_buktiEl.files[0]));
+  try {
+  var res = await fetch('https://admin.bodo-box.com/api/iklan', { method: 'POST', body: fd });
+var d = await res.json();
+if (!res.ok) throw new Error((d && d.error) ? d.error : 'Server balas ' + res.status);
+    if (!res.ok) throw new Error('Server balas ' + res.status);
+    status.innerText = '✅ Pengajuan terkirim! Tunggu konfirmasi Admin via WA.';
+  } catch(e) {
+    status.innerText = '❌ Gagal kirim ke Admin: ' + e.message;
+  }
+}
     function pilihIklanKatalog(judul, harga) { document.getElementById('formIklanKatalog').style.display = 'block'; document.getElementById('judulPilihanKatalog').innerText = judul; document.getElementById('hargaPilihanKatalog').innerText = harga; document.getElementById('formIklanKatalog').scrollIntoView({ behavior: 'smooth' }); }
     function kirimIklanKatalog() { document.getElementById('statusIklanKatalog').innerText = '✅ Pengajuan Katalog terkirim!'; }
     function pilihIklanSeller(judul, harga) { document.getElementById('formIklanSeller').style.display = 'block'; document.getElementById('judulPilihanSeller').innerText = judul; document.getElementById('hargaPilihanSeller').innerText = harga; }
