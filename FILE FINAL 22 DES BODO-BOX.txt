@@ -1,0 +1,2507 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <!-- FAVICON BUAT CHROME -->
+<link rel="icon" type="image/png" href="logo-bodo.png">
+<link rel="apple-touch-icon" href="logo-bodo.png">
+<link rel="shortcut icon" type="image/png" href="logo-bodo.png">
+<meta name="theme-color" content="#FDF8EE">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>bodo-box.com</title>
+  <link rel="icon" type="image/png" href="/favicon-32.png">
+  <meta property="og:image" content="https://bodo-box.com/og-bodo-box.png" />
+  <meta property="og:title" content="Bodo Box.com | Honesty • Transparency • Integrity" />
+  <style>
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: sans-serif;
+      background: #FDF8EE;
+      color: #2B2117;
+      margin: 0
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      background: #FDF8EE;
+      border-bottom: 1px solid #EADFCB;
+      padding: 10px;
+      z-index: 10
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .logo {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .logo-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .15em
+    }
+
+    .tag {
+      font-size: 7px;
+      letter-spacing: .2em;
+      opacity: .6
+    }
+
+    .mbtn {
+      font-size: 10px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      background: #EADFCB;
+      border: 1px solid #D9C5A5;
+      cursor: pointer
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #F0E6D3;
+      margin-bottom: 10px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px
+    }
+
+    .input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #D9C5A5;
+      margin-bottom: 6px;
+      font-size: 11px;
+      box-sizing: border-box
+    }
+
+    .btnp {
+      width: 100%;
+      background: #2B2117;
+      color: #EADFCB;
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .section {
+      display: none
+    }
+
+    .section.active {
+      display: block
+    }
+
+    .statbox {
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      border: 1px solid #F0E6D3
+    }
+
+    .statbox b {
+      display: block
+    }
+
+    .viewer {
+      font-size: 10px;
+      background: #2B2117;
+      color: #EADFCB;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin: 4px 0
+    }
+
+    .ad-box {
+      background: #F5EFE6;
+      border: 2px dashed #B89B7A;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 10px 0;
+      font-size: 11px
+    }
+
+    .ad-btn {
+      background: #fff;
+      border: 1px solid #EADFCB;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 11px;
+      text-align: center
+    }
+
+    .ad-btn-anim {
+      background: #FFE9A8;
+      border: 1px solid #EADFCB;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 11px;
+      text-align: center
+    }
+
+    .filter-btn {
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: 1px solid #D9C5A5;
+      background: #fff;
+      font-size: 10px;
+      cursor: pointer
+    }
+
+    .filter-btn.active {
+      background: #2B2117;
+      color: #EADFCB
+    }
+
+    .seller-card {
+      background: #fff;
+      border: 1px solid #F0E6D3;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #ff0000;
+      border-radius: 50%;
+      display: inline-block;
+      animation: blink 1s infinite
+    }
+
+    @keyframes blink {
+      0% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .2
+      }
+
+      100% {
+        opacity: 1
+      }
+    }
+
+    .sensor {
+      filter: blur(6px);
+      background: #ddd;
+      padding: 0 6px;
+      border-radius: 4px;
+      user-select: none
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px
+    }
+
+    @media(max-width:700px) {
+      .foot-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .foot-box {
+      background: #fff;
+      border: 1px solid #F0E6D3;
+      border-radius: 12px;
+      padding: 12px
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 99;
+      background: #25D366;
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .25)
+    }
+
+    .empty {
+      padding: 20px;
+      text-align: center;
+      background: #F9F3E8;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #666;
+    }
+       /* SPLASH SATU BLOK - JANGAN DOBEL */
+.splash{
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100dvh !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:center !important;
+  text-align:center !important;
+  background:#0B3D2E !important;
+  z-index:99999 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  padding:20px !important;
+  margin:0 !important;
+  /* INI KUNCINYA: 3 detik, ilang sendiri pake CSS, gak pake JS */
+  animation: splashMati 0.5s ease 3s forwards !important;
+}
+@keyframes splashMati{
+  to{ opacity:0; visibility:hidden; pointer-events:none; }
+}
+.splash .welcome{
+  font-size:11px !important;
+  letter-spacing:6px !important;
+  color:#fff !important;
+  opacity:1 !important;
+  animation:naik 0.8s ease both !important;
+}
+.splash .title{
+  font-size:clamp(24px, 8vw, 38px) !important;
+  color:#fff !important;
+  margin:8px 0 !important;
+  animation:naik 0.8s 0.15s ease both !important;
+}
+.splash.hidden{
+  display:none !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+}
+.splash .seals{ display:flex !important; gap:12px !important; margin:16px 0 !important; animation:naik 0.8s 0.3s ease both !important; }
+.splash .seals img{ width:56px !important; height:56px !important; }
+.splash .tagline{ font-size:10px !important; letter-spacing:2px !important; color:#F5E6B8 !important; animation:naik 0.8s 0.45s ease both !important; }
+.splash #btnSkip{
+  margin-top:18px !important;
+  background:#F5E6B8 !important;
+  color:#000 !important;
+  border:2px solid #000 !important;
+  padding:12px 22px !important;
+  border-radius:25px !important;
+  cursor:pointer !important;
+  font-weight:bold !important;
+  font-size:14px !important;
+  letter-spacing:2px !important;
+  pointer-events:auto !important;
+  position:relative !important;
+  z-index:10 !important;
+
+}
+@keyframes naik{
+  from{ opacity:0; transform:translateY(20px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.bb-marquee-wrap {
+  position: relative;
+  background: #EEF2DC;
+  border-top: 2px solid #1A4D2E;
+  border-bottom: 2px solid #1A4D2E;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0 10px 130px;
+  display: flex;
+  align-items: center;
+}
+.bb-marquee-logo {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  z-index: 2;
+  background: transparent;
+}
+.bb-marquee-track {
+  display: inline-flex;
+  animation: bb-marquee 20s linear infinite;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #1A4D2E;
+  font-family: Arial, sans-serif;
+}
+@keyframes bb-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 480px) {
+  .bb-marquee-wrap { padding-left: 95px; }
+  .bb-marquee-logo { width: 80px; height: 80px; }
+  .bb-marquee-track { font-size: 18px; }
+}
+.header-nav{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-left:auto;
+}
+.header{
+  padding: 6px 10px !important;
+}
+.nav{
+  gap: 8px !important;
+}
+.mbtn{
+  padding: 5px 9px !important;
+}
+.bb-marquee-wrap{
+  margin-top: 0 !important;
+  padding: 6px 0 6px 130px !important;
+}
+/* === FIX FINAL HAMBURGER PUTIH === */
+.header-nav{margin-left:auto;display:flex;align-items:center}
+.hamburger{display:flex !important;flex-direction:column;gap:5px;cursor:pointer;padding:10px;z-index:10001}
+.hamburger span{width:26px;height:3px;background:#111;display:block;border-radius:3px}
+.nav-menu{
+  position:fixed !important;
+  top:0 !important; right:-400px !important; left:auto !important;
+  width:320px !important; height:100vh !important;
+  background:#ffffff !important;
+  display:flex !important; flex-direction:column !important;
+  align-items:flex-start !important; justify-content:flex-start !important;
+  padding:80px 20px 20px !important; gap:5px !important;
+  transition: right 0.35s ease !important;
+  z-index:10000 !important; box-shadow:-15px 0 40px rgba(0,0,0,0.15) !important;
+  overflow-y:auto !important; float:none !important;
+}
+.nav-menu.active{right:0 !important}
+.nav-menu .mbtn{
+  width:100% !important; text-align:left !important;
+  background:transparent !important; color:#111 !important;
+  border:none !important; border-bottom:1px solid #f2f2f2 !important;
+  border-radius:0 !important; padding:14px 8px !important;
+  font-size:15px !important;
+}
+.nav-menu .label{font-size:11px;color:#999;margin-top:25px;letter-spacing:1px;font-weight:700;width:100%}
+footer{display:none !important}
+/* Ilangin + Keranjang CUMA dari form iklan, produk tetep ada */
+#formIklanKatalog button[onclick*="tambahKeranjang"],
+#formIklanSeller button[onclick*="tambahKeranjang"],
+#formIklanRT button[onclick*="tambahKeranjang"],
+#formIklanTrans button[onclick*="tambahKeranjang"],
+#formIklanMitra button[onclick*="tambahKeranjang"],
+#formIklan button[onclick*="tambahKeranjang"] {
+  display: none !important;
+}
+/* Galak: sembunyiin tombol Keranjang APAPUN yang ngarah ke iklan Banner */
+button[onclick*="tambahKeranjang"][onclick*="Banner"],
+button[onclick*="tambahKeranjang"][onclick*="KATALOG"],
+button[onclick*="tambahKeranjang"][onclick*="TRANSPARENCY"],
+button[onclick*="tambahKeranjang"][onclick*="REAL-TIME"],
+button[onclick*="tambahKeranjang"][onclick*="MITRA"],
+button[onclick*="tambahKeranjang"][onclick*="SELLER"] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+  
+ <style>
+  body{font-family:Arial,sans-serif;margin:0;padding:20px;background:#f5f5f5}
+  /* TOMBOL WAX SEAL - KIRI BAWAH */
+  #bodo-seal-btn{
+    position:fixed;left:16px;bottom:16px;z-index:9999;
+    width:78px;height:78px;border:none;background:transparent;cursor:pointer;
+    animation: bounce 2s infinite;
+  }
+  #bodo-seal-btn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));border-radius:50%}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  /* BOX CHAT */
+  #bodo-chat{
+    position:fixed;left:16px;bottom:104px;z-index:9999;width:320px;max-width:calc(100vw - 32px);
+    background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;display:none;
+  }
+  #bodo-chat.show{display:block}
+  .bodo-head{background:#B91C1C;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .bodo-head img{width:38px;height:38px;border-radius:50%;background:#fff}
+  .bodo-head b{font-size:15px}
+  .bodo-head small{font-size:12px;opacity:.9}
+  .bodo-body{padding:12px;height:280px;overflow-y:auto;background:#FFF7F7}
+  .msg{background:#fff;border:1px solid #eee;padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:14px;line-height:1.4}
+  .msg.me{background:#DCFCE7;border-color:#BBF7D0;text-align:right}
+  .bodo-foot{padding:10px;display:flex;flex-direction:column;gap:8px}
+  .bodo-foot select,.bodo-foot input,.bodo-foot textarea{width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;font-size:14px;box-sizing:border-box}
+  .bodo-foot button{background:#16A34A;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer}
+  .bodo-foot button.send{background:#B91C1C}
+ 
+</style>
+
+<!-- ===== BODO-BOX PENJAGA BUNGA - START ===== -->
+<button id="bodo-seal-btn" onclick="toggleBodoChat()">
+  <img src="bodo-seal.png" alt="Bodo-Box Chat">
+</button>
+
+<div id="bodo-chat">
+  <div class="bodo-head">
+    <img src="bodo-seal.png" alt="logo">
+    <div><b>Penjaga Bunga Bodo-Box</b><br><small>Khusus Komplain Buyer • Online</small></div>
+  </div>
+  <div class="bodo-body" id="bodoBody">
+    <div class="msg">Halo kak! Maaf ya kalo ada yang gak beres 🙏<br>Ini CS Komplain Bodo-Box. Boleh ceritain keluhannya? Pilih jenisnya di bawah ya.</div>
+  </div>
+  <div class="bodo-foot">
+    <select id="jenis">
+      <option>Barang Telat</option>
+      <option>Barang Rusak / Cacat</option>
+      <option>Salah Kirim</option>
+      <option>Barang Belum Sampai</option>
+      <option>Lainnya</option>
+    </select>
+    <input id="nama" placeholder="Nama + No. Order, contoh: Yar - BB123">
+    <textarea id="pesan" rows="2" placeholder="Ceritain keluhannya..."></textarea>
+    <button class="send" onclick="kirimKomplain()">Terusin ke Founder via WA</button>
+  </div>
+</div>
+
+<script>
+function toggleBodoChat(){
+  document.getElementById('bodo-chat').classList.toggle('show');
+}
+function kirimKomplain(){
+  const jenis = document.getElementById('jenis').value;
+  const nama = document.getElementById('nama').value || '-';
+  const pesan = document.getElementById('pesan').value || '-';
+  const body = document.getElementById('bodoBody');
+  body.innerHTML += `<div class="msg me"><b>${jenis}</b><br>${nama}<br>${pesan}</div>`;
+  body.innerHTML += `<div class="msg">Siap kak, laporan lu udah gua catet. Klik tombol di bawah, nanti langsung kebuka WA Founder ya.</div>`;
+  body.scrollTop = body.scrollHeight;
+  const text = `Halo Founder Bodo-Box, ada KOMPLAIN baru:%0A%0A*Jenis:* ${encodeURIComponent(jenis)}%0A*Nama / No.Order:* ${encodeURIComponent(nama)}%0A*Keluhan:* ${encodeURIComponent(pesan)}`;
+  setTimeout(()=>{ window.open(`https://wa.me/6282125431779?text=${text}`,'_blank'); }, 500);
+}
+</script>
+<!-- ===== BODO-BOX PENJAGA BUNGA - END ===== -->
+ <div id="splash" class="splash">
+  <div class="welcome">WELCOME TO</div>
+  <div class="title">BODO-BOX.COM</div>
+  <div class="seals">
+    <img src="favicon-180.png" alt="Segel Bodo Box">
+    <img src="favicon-180.png" alt="Segel Bodo Box">
+  </div>
+  <div class="tagline">HONESTY • TRANSPARENCY • INTEGRITY</div>
+  <button id="btnSkip" type="button" onclick="document.getElementById('splash').style.display='none';this.style.display='none';document.body.style.overflow='auto'">SKIP &gt;&gt;</button>
+</div>
+<script>
+function lewatiIntro(){
+  var s = document.getElementById('splash');
+  if(s){ 
+    // pakai !important biar menang lawan CSS kamu
+    s.style.setProperty('display','none','important');
+    s.style.setProperty('opacity','0','important');
+    s.style.setProperty('visibility','hidden','important');
+    s.style.setProperty('pointer-events','none','important');
+  }
+  document.body.style.overflow = 'auto';
+  document.documentElement.style.overflow = 'auto';
+}
+// pasang sekali aja, biar ga dobel
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.getElementById('btnSkip');
+  if(btn){
+    btn.addEventListener('click', lewatiIntro);
+  }
+  });
+
+setTimeout(lewatiIntro, 3000);
+</script>
+
+<header class="header">
+  <div class="nav" style="display:flex;justify-content:space-between;align-items:center">
+    <div class="logo" style="display:flex;align-items:center;gap:10px">
+      <img class="logo-img" src="favicon-180.png" alt="Bodo-Box" style="width:42px;height:42px">
+      <div>
+        <div class="brand" style="font-weight:900">BODO-BOX.COM</div>
+        <div class="tag" style="font-size:9px;opacity:0.7">Honesty Transparency Integrity</div>
+      </div>
+    </div>
+
+    <div class="header-nav">
+     <div class="hamburger" id="hamburger" onclick="toggleMenu()" style="position:fixed !important; top:14px !important; right:14px !important; z-index:999999 !important; pointer-events:auto !important; cursor:pointer !important; background:#FFFEF0 !important; padding:10px !important; border-radius:8px !important; display:flex !important; flex-direction:column !important; gap:5px !important;">
+  <span></span><span></span><span></span>
+</div>
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+  <!-- MENU YANG TADINYA DI FOOTER + YANG DI HEADER, SEKARANG MASUK SINI -->
+  <div class="nav-menu" id="navMenu">
+  <div class="label">NAVIGASI UTAMA</div>
+  <button class="mbtn" onclick="window.location.href='star-code.html'" style="background:#FFD700;border-radius:8px;text-align:center;font-weight:bold;margin:10px 0">★ STAR CODE</button>
+<button class="mbtn" onclick="go('beranda'); closeMenu()">Beranda</button>
+  <button class="mbtn" onclick="go('trans'); closeMenu()">Transparency</button>
+  <button class="mbtn" onclick="go('katalog'); closeMenu()">Katalog</button>
+  <button class="mbtn" onclick="window.location.href='testimoni.html'; closeMenu()">Testimoni</button>
+  <button class="mbtn" onclick="go('realtime'); closeMenu()">Realtime</button>
+  <button class="mbtn" onclick="window.location.href='https://bodo-box.com/video/'">Video</button>
+  <button class="mbtn" onclick="go('mitra'); closeMenu()">Mitra</button>
+
+  <div class="label">INFORMASI FOOTER</div>
+  <button class="mbtn" onclick="bukaPopupAbout(); closeMenu()">About Bodo-Box</button>
+  <button class="mbtn" onclick="go('contact'); closeMenu()">Contact</button>
+  <button class="mbtn" onclick="go('privacy'); closeMenu()">Privacy Policy</button>
+  <button class="mbtn" onclick="go('terms'); closeMenu()">Terms</button>
+
+  <div style="margin-top:20px;font-size:12px;color:#999">© 2026 Bodo-Box.com - Honesty Transparency Integrity</div>
+</div>
+  </header>
+  <!-- MARQUEE BODO-BOX.COM - MUNCUL DI 10 FITUR -->
+<div class="bb-marquee-wrap">
+  <img src="/logo-segel.png" class="bb-marquee-logo" alt="Bodo-Box Seal">
+  <div class="bb-marquee-track">
+    <span>HONESTY • TRANSPARENCY • INTEGRITY • HONESTY • TRANSPARENCY • INTEGRITY •&nbsp;</span>
+    <span>HONESTY • TRANSPARENCY • INTEGRITY • HONESTY • TRANSPARENCY • INTEGRITY •&nbsp;</span>
+  </div>
+</div>
+
+  <div style="max-width:1100px;margin:0 auto;padding:12px">
+
+    <!-- BERANDA -->
+    <div id="beranda" class="section active">
+      <div class="card" style="background:#DDCBB1;display:flex;gap:10px;align-items:center">
+        <div style="flex:1">
+          <h1 style="margin-top:6px">Wax seal,<br>Bodo-Box</h1>
+          <p style="font-size:11px;line-height:1.6">Stiker wax seal Bodo-Box.Com</p>
+        </div><img src="produk.jpeg" style="width:180px;height:180px;border-radius:50%;object-fit:cover"
+          onerror="this.src='https://via.placeholder.com/400'">
+      </div>
+      <span class="viewer">👁️ Dilihat: <b id="view-beranda">0</b> kali</span><!-- ===== MULAI KIP THORNE - KENAPA KAMI ADA ===== -->
+<section style="background:#0a1a12; color:#f5ecd7; padding:35px 20px; margin:20px 12px; border-radius:20px; font-family:Georgia,serif; text-align:center;">
+  
+  <div style="font-size:12px; letter-spacing:4px; color:#b8d8c0;">KENAPA KAMI ADA</div>
+  
+  <h2 style="font-size:28px; line-height:1.2; margin:12px 0 5px; font-weight:900;">BUANG KARBONMU,<br>DAPATKAN OKSIGENMU.</h2>
+  <p>Kamu pikir kamu hidup di masa kini? Salah.</p>
+    <p>Cahaya matahari yang kamu rasakan siang ini adalah cahaya 8 menit yang lalu. Bintang yang kamu lihat malam ini adalah cahaya 1000 tahun yang lalu. Bahkan napas yang kamu hirup barusan adalah oksigen yang dibuat pohon 10 tahun yang lalu.</p>
+    <p>Semua yang kamu lihat, dengar, dan rasakan adalah produk masa lalu. Kita semua sedang berdiri di museum masa lalu yang masih hidup.</p>
+    <p>Lalu kamu siapa? Kamu adalah satu-satunya produk baru di alam semesta ini. Bayi yang lahir hari ini, ide yang muncul hari ini, pohon yang kamu tanam hari ini — itulah masa kini.</p>
+    <p>Jadi untuk apa mesin waktu kembali ke belakang? Film Interstellar sibuk mencari cara pulang ke masa lalu. Kami di BODO-BOX sibuk bertanya: masa depan itu seperti apa?</p>
+    <p>Kami tidak menjual sertifikat karbon.<br>Kami tidak menjual rasa bersalah.</p>
+    <p style="text-align:center; font-weight:700; font-size:17px; margin:15px 0;">Kami menanam mesin waktu.</p>
+    <p>Satu pohon Baobab yang kamu tanam hari ini akan hidup 1000 tahun. Kamu akan mati, kami akan mati, tapi dia masih di sana — memberi oksigen untuk 5 keluarga, untuk anak cucumu, untuk orang yang belum lahir.</p>
+    <p>Kamu tidak perlu wormhole ala Kip Thorne untuk bicara dengan masa depan. Cukup tanam satu pohon. Dan masa depan akan menghirup pesanmu.</p>
+  <div style="width:50px; height:2px; background:#f5ecd7; margin:15px auto;"></div>
+
+  <div style="font-size:15px; line-height:1.8; text-align:left; max-width:600px; margin:0 auto;">
+    
+  </div>
+
+  <div style="margin-top:20px; font-size:14px; letter-spacing:3px; font-weight:700;">BODO-BOX<br><span style="font-size:11px; letter-spacing:2px; font-weight:400; color:#b8d8c0;">Honesty. Transparency. Integrity.</span></div>
+
+  <a href="#katalog" style="display:inline-block; margin-top:18px; background:#f5ecd7; color:#0a1a12; padding:12px 28px; border-radius:30px; text-decoration:none; font-weight:700; font-size:14px;">TANAM POHONMU SEKARANG →</a>
+
+</section>
+<!-- ===== SELESAI KIP THORNE ===== -->
+      <div class="card"><b style="font-size:13px;">📊 LIVE VIEWER REAL-TIME</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px;text-align:center;">
+          <div class="statbox"><small>Online</small><b id="onlineNow">0</b></div>
+          <div class="statbox"><small>Hari Ini</small><b>0</b></div>
+          <div class="statbox"><small>Minggu Ini</small><b>0</b></div>
+          <div class="statbox"><small>Bulan Ini</small><b>0</b></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:center;">
+          <div class="statbox"><small>Tahun Ini</small><b>0</b></div>
+          <div class="statbox"><small>Total</small><b>0</b></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;background:#F9F3E8;padding:8px;border-radius:10px;line-height:1.6;">
+          <b>📍 Top Kota Viewer:</b><br>Belum ada data viewer. Data akan muncul setelah ada yang buka website
+          ini.<br><small style="color:#888;">*Data level kota, bukan lokasi persis. Aman privasi.</small></div>
+      </div>
+      <div class="card" style="background:#1a3c2a;color:#fff;"><b style="font-size:13px;">📢 PASANG IKLAN DI BERANDA</b>
+        <p style="font-size:11px;opacity:.85;">Slot terbatas. Tayang setelah pembayaran dikonfirmasi Admin.</p>
+        <p style="font-size:12px;margin-top:10px;"><b>1. BANNER (Diam)</b></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;"><button class="ad-btn"
+            onclick="pilihIklan('Banner Size 1 - 1100x200','Rp 150.000 / 7 hari')">Size 1<br><small>1100x200<br>Rp
+              150rb</small></button><button class="ad-btn"
+            onclick="pilihIklan('Banner Size 2 - 800x200','Rp 100.000 / 7 hari')">Size 2<br><small>800x200<br>Rp
+              100rb</small></button><button class="ad-btn"
+            onclick="pilihIklan('Banner Size 3 - 300x300','Rp 50.000 / 7 hari')">Size 3<br><small>300x300<br>Rp
+              50rb</small></button></div>
+        <p style="font-size:12px;margin-top:12px;"><b>2. ANIMASI (Gerak)</b></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;"><button class="ad-btn-anim"
+            onclick="pilihIklan('Animasi Full Gerak','Rp 250.000 / 7 hari')">Full Animasi<br><small>Rp
+              250rb</small></button><button class="ad-btn-anim"
+            onclick="pilihIklan('Logo Klien Bisa Gerak','Rp 180.000 / 7 hari')">Logo Gerak<br><small>Rp
+              180rb</small></button><button class="ad-btn-anim"
+            onclick="pilihIklan('Foto Jadi Animasi','Rp 150.000 / 7 hari')">Foto Animasi<br><small>Rp
+              150rb</small></button></div>
+      </div>
+      <div id="formIklan" style="display:none;" class="card"><b id="judulPilihan" style="font-size:13px;">Banner Size
+          1</b><br><small id="hargaPilihan" style="color:#8B3A2F;font-weight:700;">Rp 150.000 / 7 hari</small>
+        <p style="font-size:11px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">⚠️ <b>Syarat:</b> Isi
+          form lengkap -> Pilih pembayaran -> Kirim. Iklan baru tayang setelah Admin konfirmasi pembayaran.</p><input
+          id="ikNama" class="input" placeholder="Nama Usaha *"><input id="ikWA" class="input"
+          placeholder="No WA *"><input id="ikLink" class="input"
+          placeholder="Link tujuan kalo iklan di-klik (IG / WA / Website)"><input id="ikTgl" type="date"
+          class="input"><label style="font-size:11px;">Upload Logo / Foto:</label><input type="file" id="ikFile"
+          class="input"><label style="font-size:12px;"><b>Pilih Pembayaran:</b></label><select id="ikBayar"
+          class="input">
+          <option>Transfer Bank - BCA 1234567890 a.n Bodo Box</option>
+          <option>QRIS - Scan di langkah berikutnya</option>
+          <option>E-Wallet - DANA / OVO / GoPay 082125431779</option>
+          <option>COD / Bayar di Tempat (Khusus Bogor)</option>
+        </select>
+        <div id="qrisBox" style="display:none;text-align:center;background:#fff;border:2px dashed #111;border-radius:12px;padding:12px;margin:8px 0">
+<b>Scan QRIS di sini:</b><br>
+<img src="qris.jpeg" onerror="this.onerror=null;this.src='qris.png'" style="max-width:280px;width:100%;margin-top:8px">
+</div>
+<script>
+document.getElementById('ikBayar').addEventListener('change',function(){
+document.getElementById('qrisBox').style.display=this.value.indexOf('QRIS')>-1?'block':'none';
+});
+</script>
+        <label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBukti"
+          class="input"><button class="btnp" onclick="kirimIklan(this)">KIRIM PENGAJUAN KE ADMIN →</button>
+        <p id="statusIklan" style="font-size:11px;text-align:center;margin-top:8px;"></p>
+      </div>
+    <div style="width:100%;max-width:1100px;border-radius:10px;overflow:hidden;margin:0 auto;background:#000">
+<video src="bodo-box-logo-animasi.mp4" autoplay muted loop playsinline controls style="width:100%;height:auto;object-fit:contain;display:block"></video>
+</div>
+</div>
+      <div id="gridProduk" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;"></div>
+      <div id="gridBeranda" class="grid"></div>
+    </div>
+
+    <!-- KATALOG -->
+    <div id="katalog" class="section">
+      <h3>1. Katalog</h3><span class="viewer">👁️ Dilihat: <b id="view-katalog">0</b> kali</span>
+      <div class="card"><b style="font-size:13px;">📊 LIVE KATALOG</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;text-align:center;">
+          <div class="statbox"><small>🔴 Lagi Liat Katalog</small><b>0 orang</b></div>
+          <div class="statbox"><small>Hari Ini Buka Katalog</small><b>0 orang</b></div>
+          <div class="statbox"><small>Total Diliat</small><b>0</b></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;background:#FFF3CD;padding:8px;border-radius:10px;line-height:1.6;">
+          Belum ada data produk paling diliat. Data muncul setelah ada buyer yang buka katalog.</div>
+      </div>
+      <div class="card" style="background:#2B2117;color:#EADFCB;"><b style="font-size:13px;">📢 PASANG IKLAN DI
+          KATALOG</b>
+        <p style="font-size:11px;opacity:.85;">Yang liat di sini udah niat beli.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;"><button class="ad-btn"
+            onclick="pilihIklanKatalog('KATALOG - Banner Size 1 Atas Produk','Rp 200.000 / 7 hari')">Size 1<br><small>Rp
+              200rb</small></button><button class="ad-btn"
+            onclick="pilihIklanKatalog('KATALOG - Banner Size 2 Tengah Produk','Rp 150.000 / 7 hari')">Size
+            2<br><small>Rp 150rb</small></button><button class="ad-btn"
+            onclick="pilihIklanKatalog('KATALOG - Banner Size 3 Bawah','Rp 75.000 / 7 hari')">Size 3<br><small>Rp
+              75rb</small></button></div>
+      </div>
+      <div id="formIklanKatalog" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" style="display:none;" class="card"><b id="judulPilihanKatalog" style="font-size:13px;">Katalog Banner Size 1</b><br><small id="hargaPilihanKatalog" style="color:#8B3A2F;font-weight:700;">Rp 200.000 / 7 hari</small>
+<p style="font-size:11px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">⚠️ <b>Syarat:</b> Isi form lengkap -> Pilih pembayaran -> Kirim. Iklan baru tayang setelah Admin konfirmasi pembayaran.</p><input id="ikNamaK" class="input" placeholder="Nama Usaha *"><input id="ikWAK" class="input" placeholder="No WA *"><input id="ikLinkK" class="input" placeholder="Link tujuan kalo iklan di-klik (IG / WA / Website)"><input id="ikTglK" type="date" class="input"><label style="font-size:11px;">Upload Logo / Foto:</label><input type="file" id="ikFileK" class="input"><label style="font-size:12px;"><b>Pilih Pembayaran:</b></label><select id="ikBayarK" class="input"><option>Transfer Bank - BCA 1234567890 a.n Bodo Box</option><option>QRIS - Scan di langkah berikutnya</option><option>E-Wallet - DANA / OVO / GoPay 082125431779</option><option>COD / Bayar di Tempat (Khusus Bogor)</option></select>
+<div id="qrisBoxK" onclick="event.stopPropagation()" style="display:none;text-align:center;background:#fff;border:2px dashed #111;border-radius:12px;padding:12px;margin:8px 0"><b>Scan QRIS di sini:</b><br><img src="qris.jpeg" onerror="this.onerror=null;this.src='qris.png'" style="max-width:280px;width:100%;margin-top:8px"></div>
+<label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBuktiK" class="input"><button class="btnp" onclick="event.stopPropagation();kirimIklanKatalog(this)">KIRIM PENGAJUAN KE ADMIN →</button>
+<p id="statusIklanKatalog" style="font-size:11px;text-align:center;margin-top:8px;"></p></div>
+      <div class="ad-box"><b>SLOT IKLAN KATALOG - 1100x200</b><br>Belum ada iklan.</div>
+      <div class="card"><input id="cariKatalog" class="input" placeholder="🔍 Cari produk..." oninput="filterKatalog()">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><button class="filter-btn active"
+            onclick="setFilterHarga('semua',this)">Semua</button><button class="filter-btn"
+            onclick="setFilterHarga('murah',this)">Di bawah 100rb</button><button class="filter-btn"
+            onclick="setFilterHarga('sedang',this)">100rb - 300rb</button><button class="filter-btn"
+            onclick="setFilterHarga('mahal',this)">Di atas 300rb</button></div><select id="urutKatalog" class="input"
+          style="margin-top:8px;margin-bottom:0;" onchange="filterKatalog(this)">
+          <option value="default">Urutkan: Default</option>
+          <option value="murah">Termurah - Termahal</option>
+          <option value="mahal">Termahal - Termurah</option>
+          <option value="nama">Nama A - Z</option>
+        </select>
+        <p id="hasilKatalog" style="font-size:11px;color:#888;margin:8px 0 0;">Menampilkan 0 produk</p>
+      </div>
+      <div id="gridKatalog" class="grid"></div>
+    </div>
+
+    <!-- SELLER -->
+    <div id="seller" class="section">
+      <h3>2. Seller Box</h3><span class="viewer">👁️ Dilihat: <b id="view-seller">0</b> kali</span>
+      <div class="card"><b style="font-size:13px;">📊 LIVE SELLER</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px;text-align:center;">
+          <div class="statbox"><small>🔴 Lagi Liat Seller</small><b>0 orang</b></div>
+          <div class="statbox"><small>Seller Aktif</small><b>0 Seller</b></div>
+          <div class="statbox"><small>Produk Seller Terjual</small><b>0</b></div>
+          <div class="statbox"><small>Omset Seller Bln Ini</small><b>Rp 0</b></div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;background:#E8F5E9;padding:8px;border-radius:10px;line-height:1.6;">
+          Belum ada seller. Kamu yang pertama? Daftar gratis.</div>
+      </div>
+      <div class="card" style="background:#2D5A3A;color:#fff;text-align:center;"><b style="font-size:15px;">🤝 MAU JADI
+          SELLER BODO-BOX?</b>
+        <p style="font-size:11px;opacity:.9;">Titip jual produk kamu di sini. Kita yang jualin, kamu tetep
+          dikenal.<br>Daftar GRATIS.</p><button
+          onclick="document.getElementById('formSeller').scrollIntoView({behavior:'smooth'})"
+          style="background:#fff;color:#2D5A3A;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer;">DAFTAR
+          JADI SELLER →</button>
+      </div>
+      <div class="card" style="background:#2B2117;color:#EADFCB;"><b style="font-size:13px;">📢 PASANG IKLAN DI SELLER
+          BOX</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;"><button class="ad-btn"
+            onclick="pilihIklanSeller('SELLER - Banner Size 1','Rp 200.000 / 7 hari')">Size 1<br><small>Rp
+              200rb</small></button><button class="ad-btn"
+            onclick="pilihIklanSeller('SELLER - Banner Size 2','Rp 150.000 / 7 hari')">Size 2<br><small>Rp
+              150rb</small></button><button class="ad-btn"
+            onclick="pilihIklanSeller('SELLER - Banner Size 3','Rp 75.000 / 7 hari')">Size 3<br><small>Rp
+              75rb</small></button></div>
+      </div>
+      <div id="formIklanSeller" style="display:none;" class="card"><b id="judulPilihanSeller" style="font-size:13px;">Seller Banner Size 1</b><br><small id="hargaPilihanSeller" style="color:#8B3A2F;font-weight:700;">Rp 200.000 / 7 hari</small>
+<p style="font-size:11px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">⚠️ <b>Syarat:</b> Isi form lengkap -> Pilih pembayaran -> Kirim. Iklan baru tayang setelah Admin konfirmasi pembayaran.</p><input id="ikNamaS" class="input" placeholder="Nama Usaha *"><input id="ikWAS" class="input" placeholder="No WA *"><input id="ikLinkS" class="input" placeholder="Link tujuan kalo iklan di-klik (IG / WA / Website)"><input id="ikTglS" type="date" class="input"><label style="font-size:11px;">Upload Logo / Foto:</label><input type="file" id="ikFileS" class="input"><label style="font-size:12px;"><b>Pilih Pembayaran:</b></label><select id="ikBayarS" class="input"><option>Transfer Bank - BCA 1234567890 a.n Bodo Box</option><option>QRIS - Scan di langkah berikutnya</option><option>E-Wallet - DANA / OVO / GoPay 082125431779</option><option>COD / Bayar di Tempat (Khusus Bogor)</option></select>
+<div id="qrisBoxS" style="display:none;text-align:center;background:#fff;border:2px dashed #111;border-radius:12px;padding:12px;margin:8px 0"><b>Scan QRIS di sini:</b><br><img src="qris.jpeg" onerror="this.onerror=null;this.src='qris.png'" style="max-width:280px;width:100%;margin-top:8px"></div>
+<label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBuktiS" class="input"><button class="btnp" onclick="kirimIklanSeller(this)">KIRIM PENGAJUAN KE ADMIN →</button>
+<p id="statusIklanSeller" style="font-size:11px;text-align:center;margin-top:8px;"></p></div>
+      <div class="ad-box"><b>SLOT IKLAN SELLER - 1100x200</b><br>Belum ada iklan. WA 081285767528</div>
+      <div class="card"><b style="font-size:13px;">📋 4 SYARAT JADI SELLER BODO-BOX</b>
+        <div style="font-size:12px;line-height:1.9;margin-top:8px;">1. ✅ <b>Produk baik, jujur</b><br>2. ✅ <b>Siap
+            transparan soal modal & laba</b><br>3. ✅ <b>Siap sedekah 10% dari laba bersih</b><br>4. ✅ <b>Wajib WA aktif
+            & bisa kirim foto produk</b></div>
+      </div>
+      <div class="card" style="border:2px solid #2D5A3A;"><b style="font-size:13px;">🧮 KALKULATOR BAGI HASIL -
+          TRANSPARAN</b><label style="font-size:11px;">Modal per produk (Rp)</label><input id="calcModal" type="number"
+          class="input" value="" placeholder="Contoh: 180000" oninput="hitungBagiHasil()"><label
+          style="font-size:11px;">Harga jual (Rp)</label><input id="calcJual" type="number" class="input" value=""
+          placeholder="Contoh: 300000" oninput="hitungBagiHasil()">
+        <div id="hasilBagiHasil"
+          style="font-size:12px;background:#E8F5E9;padding:10px;border-radius:10px;line-height:1.8;">Isi modal & harga
+          jual dulu untuk liat bagi hasil.</div>
+      </div>
+      <div id="formSeller" class="card"><b style="font-size:13px;">📝 FORM DAFTAR JADI SELLER</b><input id="sNama"
+          class="input" placeholder="Nama Lengkap *"><input id="sWA" class="input" placeholder="No WA Aktif *"><input
+          id="sUsaha" class="input" placeholder="Nama Usaha *"><input id="sProduk" class="input"
+          placeholder="Produk apa yang mau dititip jual? *"><input id="sModal" class="input"
+          placeholder="Modal per produk (Rp)"><input id="sHarga" class="input"
+          placeholder="Rencana harga jual (Rp)"><textarea id="sCerita" class="input"
+          placeholder="Cerita singkat usaha kamu..."></textarea><label style="font-size:12px;"><input type="checkbox"
+            id="sSetuju"> Saya setuju 4 syarat Seller</label><br><br><button class="btnp" style="background:#2D5A3A;"
+          onclick="kirimSeller()">KIRIM PENDAFTARAN SELLER →</button>
+        <p id="statusSeller" style="font-size:11px;text-align:center;margin-top:8px;"></p>
+      </div>
+      <h3 style="margin:12px 0 8px;">Seller Aktif di Bodo-Box</h3>
+      <div id="gridSeller" class="grid"></div>
+      <div id="listSellerContoh" class="empty">Belum ada seller aktif.<br><small>Seller pertama akan tampil di sini
+          setelah Admin setujui pendaftaran.</small></div>
+    </div>
+
+    <!-- REAL-TIME -->
+    <div id="realtime" class="section">
+      <h3>3. Box Real-time</h3><span class="viewer">👁️ Dilihat: <b id="view-realtime">0</b> kali | <span
+          class="live-dot"></span> LIVE</span>
+      <div class="card" style="border:2px solid #C62828;"><b style="font-size:13px;"><span class="live-dot"></span> LIVE
+          - CCTV TOKO BODO-BOX</b>
+        <p style="font-size:11px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">Semua angka di bawah
+          ini dari data asli. Nama buyer disamarkan demi privasi (B***o). Gak ada yang ditutup-tutupin.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="statbox" style="border-top:4px solid #2B2117;"><small>📦 Stok Sisa</small><b
+            style="font-size:18px;">0 pcs</b></div>
+        <div class="statbox" style="border-top:4px solid #2D5A3A;"><small>✅ Terjual</small><b style="font-size:18px;">0
+            pcs</b></div>
+        <div class="statbox" style="border-top:4px solid #1565C0;"><small>💰 Omset</small><b style="font-size:18px;">Rp
+            0</b></div>
+        <div class="statbox" style="border-top:4px solid #8B3A2F;"><small>📈 Laba Bersih</small><b
+            style="font-size:18px;">Rp 0</b></div>
+      </div>
+      <div class="card" style="background:#E8F5E9;border:2px solid #2D5A3A;text-align:center;margin-top:8px;"><small>🌱
+          DANA SEDEKAH 10% YANG UDAH KEKUMPUL</small><b style="display:block;font-size:20px;color:#2D5A3A;">Rp
+          0</b><small style="font-size:11px;">= 0 bibit siap ditanam. Bukti di Transparency Box.</small><br><button
+          onclick="go('trans')"
+          style="background:#2D5A3A;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:11px;cursor:pointer;margin-top:6px;">Lihat
+          Bukti Penyaluran →</button></div>
+          <!-- SLOT TES IKLAN REAL-TIME SIZE 1 - 1100x200 -->
+<div id="slotIklanRTSize1" style="background:#fff;border:2px dashed #111;border-radius:12px;overflow:hidden;margin-bottom:10px;text-align:center;">
+  <a href="https://instagram.com/bodo.box" target="_blank">
+  <img src="tes-iklan1.jpeg" style="width:100%;aspect-ratio:1100/200;object-fit:cover;display:block;">
+  </a>
+  <small style="display:block;padding:6px;color:#888;">TEST - SLOT IKLAN REAL-TIME SIZE 1 - 1100x200</small>
+</div>
+      <div class="card" style="background:#2B2117;color:#EADFCB;"><b style="font-size:13px;">📢 PASANG IKLAN DI
+          REAL-TIME</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;"><button class="ad-btn"
+            onclick="pilihIklanRT('REAL-TIME - Banner Size 1','Rp 200.000 / 7 hari')">Size 1<br><small>Rp
+              200rb</small></button><button class="ad-btn"
+            onclick="pilihIklanRT('REAL-TIME - Banner Size 2','Rp 150.000 / 7 hari')">Size 2<br><small>Rp
+              150rb</small></button><button class="ad-btn"
+            onclick="pilihIklanRT('REAL-TIME - Banner Size 3','Rp 75.000 / 7 hari')">Size 3<br><small>Rp
+              75rb</small></button></div>
+      </div>
+      <div id="formIklanRT" style="display:none;" class="card"><b id="judulPilihanRT" style="font-size:13px;">Real-time Banner Size 1</b><br><small id="hargaPilihanRT" style="color:#8B3A2F;font-weight:700;">Rp 200.000 / 7 hari</small>
+<p style="font-size:11px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">⚠️ <b>Syarat:</b> Isi form lengkap -> Pilih pembayaran -> Kirim. Iklan baru tayang setelah Admin konfirmasi pembayaran.</p><input id="ikNamaRT" class="input" placeholder="Nama Usaha *"><input id="ikWART" class="input" placeholder="No WA *"><input id="ikLinkRT" class="input" placeholder="Link tujuan kalo iklan di-klik (IG / WA / Website)"><input id="ikTglRT" type="date" class="input"><label style="font-size:11px;">Upload Logo / Foto:</label><input type="file" id="ikFileRT" class="input"><label style="font-size:12px;"><b>Pilih Pembayaran:</b></label><select id="ikBayarRT" class="input"><option>Transfer Bank - BCA 1234567890 a.n Bodo Box</option><option>QRIS - Scan di langkah berikutnya</option><option>E-Wallet - DANA / OVO / GoPay 082125431779</option><option>COD / Bayar di Tempat (Khusus Bogor)</option></select>
+<div id="qrisBoxRT" style="display:none;text-align:center;background:#fff;border:2px dashed #111;border-radius:12px;padding:12px;margin:8px 0"><b>Scan QRIS di sini:</b><br><img src="qris.jpeg" onerror="this.onerror=null;this.src='qris.png'" style="max-width:280px;width:100%;margin-top:8px"></div>
+<label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBuktiRT" class="input"><button class="btnp" onclick="kirimIklanRT(this)">KIRIM PENGAJUAN KE ADMIN →</button>
+<p id="statusIklanRT" style="font-size:11px;text-align:center;margin-top:8px;"></p></div>
+      <div class="card"><b style="font-size:13px;">🧾 TRANSAKSI TERAKHIR - LIVE</b>
+        <div id="rtTable" style="margin-top:8px;" class="empty">Belum ada transaksi.<br><small>Transaksi asli akan
+            muncul di sini setelah ada buyer yang beli.</small></div>
+      </div>
+      <div class="card"><b style="font-size:13px;">📦 STOK PER PRODUK - LIVE</b>
+        <div id="rtStokProduk" style="font-size:11px;margin-top:8px;" class="empty">Belum ada produk, jadi belum ada
+          stok.</div>
+      </div>
+    </div>
+
+    <!-- TRANSPARENCY -->
+    <div id="trans" class="section">
+      <h3>4. Transparency Box</h3><span class="viewer">👁️ Dilihat: <b id="view-trans">0</b> kali</span>
+      <div class="card" style="border:2px solid #2D5A3A;"><b style="font-size:13px;">🔍 BUKTI, BUKAN JANJI -
+          TRANSPARENCY BOX</b>
+        <p style="font-size:11px;background:#E8F5E9;padding:8px;border-radius:8px;margin-top:8px;">Semua penyaluran ada
+          buktinya: Foto / Video / Invoice / Kwitansi. NIB dipajang, NPWP & KTP disensor demi keamanan.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="statbox" style="border-top:4px solid #2D5A3A;"><small>🌱 Dana 10% Terkumpul</small><b
+            style="font-size:16px;">Rp 0</b></div>
+        <div class="statbox" style="border-top:4px solid #1565C0;"><small>✅ Terpakai</small><b
+            style="font-size:16px;">Rp 0</b></div>
+        <div class="statbox" style="border-top:4px solid #FF8F00;"><small>💰 Sisa</small><b style="font-size:16px;">Rp
+            0</b></div>
+        <div class="statbox" style="border-top:4px solid #8B3A2F;"><small>🌿 Bibit Tertanam</small><b
+            style="font-size:16px;">0 bibit</b></div>
+      </div>
+      <div class="card" style="background:#2D5A3A;color:#fff;text-align:center;margin-top:8px;"><small>🗺️ TOTAL LAHAN
+          MITRA YANG UDAH DITANAMI</small><b style="display:block;font-size:20px;">Belum ada lahan yang
+          ditanami</b><small style="opacity:.85;">Lahan akan muncul di sini setelah Mitra pertama bergabung &
+          ditanami.</small><br><button onclick="go('mitra')"
+          style="background:#fff;color:#2D5A3A;border:none;padding:8px 14px;border-radius:20px;font-size:11px;cursor:pointer;margin-top:6px;font-weight:700;">Lihat
+          Lahan Mitra →</button></div>
+      <div class="card" style="background:#2B2117;color:#EADFCB;"><b style="font-size:13px;">📢 PASANG IKLAN DI
+          TRANSPARENCY</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;"><button class="ad-btn"
+            onclick="pilihIklanTrans('TRANSPARENCY - Banner Size 1','Rp 200.000 / 7 hari')">Size 1<br><small>Rp
+              200rb</small></button><button class="ad-btn"
+            onclick="pilihIklanTrans('TRANSPARENCY - Banner Size 2','Rp 150.000 / 7 hari')">Size 2<br><small>Rp
+              150rb</small></button><button class="ad-btn"
+            onclick="pilihIklanTrans('TRANSPARENCY - Banner Size 3','Rp 75.000 / 7 hari')">Size 3<br><small>Rp
+              75rb</small></button></div>
+      </div>
+      <div id="formIklanTrans" style="display:none;" class="card"><b id="judulPilihanTrans" style="font-size:13px;">Transparency Banner Size 1</b><br><small id="hargaPilihanTrans" style="color:#8B3A2F;font-weight:700;">Rp 200.000 / 7 hari</small>
+<p style="font-size:11px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">⚠️ <b>Syarat:</b> Isi form lengkap -> Pilih pembayaran -> Kirim. Iklan baru tayang setelah Admin konfirmasi pembayaran.</p><input id="ikNamaTrans" class="input" placeholder="Nama Usaha *"><input id="ikWATrans" class="input" placeholder="No WA *"><input id="ikLinkTrans" class="input" placeholder="Link tujuan kalo iklan di-klik (IG / WA / Website)"><input id="ikTglTrans" type="date" class="input"><label style="font-size:11px;">Upload Logo / Foto:</label><input type="file" id="ikFileTrans" class="input"><label style="font-size:12px;"><b>Pilih Pembayaran:</b></label><select id="ikBayarTrans" class="input"><option>Transfer Bank - BCA 1234567890 a.n Bodo Box</option><option>QRIS - Scan di langkah berikutnya</option><option>E-Wallet - DANA / OVO / GoPay 082125431779</option><option>COD / Bayar di Tempat (Khusus Bogor)</option></select>
+<div id="qrisBoxTrans" style="display:none;text-align:center;background:#fff;border:2px dashed #111;border-radius:12px;padding:12px;margin:8px 0"><b>Scan QRIS di sini:</b><br><img src="qris.jpeg" onerror="this.onerror=null;this.src='qris.png'" style="max-width:280px;width:100%;margin-top:8px"></div>
+<label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBuktiTrans" class="input"><button class="btnp" onclick="kirimIklanTrans(this)">KIRIM PENGAJUAN KE ADMIN →</button>
+<p id="statusIklanTrans" style="font-size:11px;text-align:center;margin-top:8px;"></p></div>
+      <div class="ad-box"><b>SLOT IKLAN TRANSPARENCY - 1100x200</b><br>Belum ada iklan.</div>
+      <div class="card" style="border:2px solid #FF8F00;"><b style="font-size:13px;">🧡 CSR BODO-BOX 10% - DUIT KITA
+          SENDIRI, BUKAN TITIPAN BUYER</b>
+        <p style="font-size:11px;line-height:1.6;">Ini beda sama Dana Tanam 10% di atas. Kalo Dana Tanam itu titipan
+          dari lu (buyer). Kalo CSR ini dari kantong perusahaan kami sendiri, setelah Dana Tanam dipisah. Rumus kunci:
+          <b>Laba Bersih - 10% Tanam - 10% CSR = Sisa Perusahaan.</b> Jadi total 20% laba bersih buat kebaikan.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;text-align:center;">
+          <div class="statbox"><small>🧡 CSR Terkumpul</small><b style="font-size:16px;">Rp 0</b><small
+              style="color:#888;">10% dari Laba Bersih</small></div>
+          <div class="statbox"><small>✅ CSR Terpakai</small><b style="font-size:16px;">Rp 0</b><small
+              style="color:#888;">Belum disalurkan</small></div>
+          <div class="statbox"><small>💰 CSR Sisa</small><b style="font-size:16px;">Rp 0</b><small
+              style="color:#888;">Siap disalurkan</small></div>
+        </div>
+        <p style="font-size:11px;background:#FFF3E8;padding:8px;border-radius:8px;margin-top:8px;">Contoh CSR: Bantu
+          Mitra beli selang air, pupuk, alat siram, bantu warga sekitar lahan. BUKAN buat beli pohon lagi, pohon udah
+          dari Dana Tanam. Bukti CSR: Kwitansi + Foto bantuan, diupload di sini.</p>
+        <div id="csrTable" style="font-size:11px;margin-top:8px;">Belum ada penyaluran CSR. Begitu ada, kwitansi + foto
+          akan tampil di sini.</div>
+      </div>
+      <div class="card"><b style="font-size:13px;">📋 TABEL PENYALURAN DANA 10% - LENGKAP</b>
+        <p style="font-size:11px;color:#666;">Level bukti: 📸 Foto Wajib | 🎥 Video kalo di atas 500rb | 🧾 Invoice buat
+          beli bibit | ✍️ Kwitansi buat bayar petani / sewa lahan</p>
+        <div id="trTable" class="empty">Belum ada penyaluran Dana 10%.<br><small>Penyaluran asli + bukti foto / kwitansi
+            akan tampil di sini.</small></div>
+        <div id="gridBukti" class="grid" style="margin-top:10px;"></div>
+      <!-- BUKTI BAYAR PAJAK - FULL TRANSPARAN -->
+<div style="border:2px solid #2563eb;border-radius:16px;padding:20px;background:#fff;margin-bottom:20px;">
+  <div style="font-size:19px;font-weight:800;margin-bottom:8px;">🏛️ BUKTI BAYAR PAJAK - FULL TRANSPARAN</div>
+  <div style="font-size:14px;color:#555;margin-bottom:16px;line-height:1.5;">
+    Nominal & status kita buka full. Yang disensor cuma NPWP & NIK demi keamanan. NIB dipajang karena emang publik.
+  </div>
+
+  <div style="background:#e0f2fe;border-radius:12px;padding:16px;line-height:2;">
+    <div>Nama Usaha: <b style="font-size:18px;">BODO-BOX.COM</b></div>
+    <div>NIB: <b>1710260006549</b> &nbsp; <span style="color:#16a34a;">✅ Publik - Bisa dicek di OSS</span></div>
+    <div>NPWP: <span style="filter:blur(5px);color:#999;">123456789012345</span> &nbsp; <span style="color:#777;">(Disensor demi keamanan)</span></div>
+    <div>NIK Founder: <span style="filter:blur(5px);color:#999;">3201010101010000</span> &nbsp; <span style="color:#777;">(Disensor)</span></div>
+    <div>Periode: <b>Belum ada pembayaran pajak yang diupload</b></div>
+    <div>Jenis Pajak: <b>PPh Final UMKM</b></div>
+    <div>Nominal Dibayar: <b style="color:#2563eb;">Rp 0</b></div>
+    <div>Status: <b>Belum ada bukti - Akan diupload Admin setelah bayar</b></div>
+  </div>
+</div>
+
+<!-- TRANSPARANSI GAJI - RANGE + PERSETUJUAN -->
+<div style="border:1px solid #ddd;border-radius:16px;padding:20px;background:#fff;">
+  <div style="font-size:19px;font-weight:800;margin-bottom:12px;">💰 TRANSPARANSI GAJI - RANGE + PERSETUJUAN</div>
+  <div style="text-align:center;color:#777;font-size:14px;line-height:1.6;padding:10px 0;">
+    Belum ada data gaji yang disetujui untuk ditampilin.<br>
+    Gaji hanya tampil kalo karyawan sudah setuju.
+  </div>
+  <div style="font-size:13px;color:#555;line-height:1.6;margin-top:10px;">
+    🩵 Rincian pakai gaji founder disimpan dulu, dibuka di Phase 2 setelah orang paham filosofi Bodo-Box. Status: HOLD.
+  </div>
+</div>
+      <div class="card" style="border:2px solid #8B3A2F;"><b style="font-size:13px;">💰 TRANSPARANSI GAJI - RANGE +
+          PERSETUJUAN</b>
+        <div id="gajiList" class="empty">Belum ada data gaji yang disetujui untuk ditampilin.<br><small>Gaji hanya
+            tampil kalo karyawan sudah setuju.</small></div>
+        <p style="font-size:10px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">ℹ️ Rincian pakai gaji
+          founder disimpan dulu, dibuka di Phase 2 setelah orang paham filosofi Bodo-Box. Status: HOLD.</p>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <div id="video" class="section">
+      <div class="card"><b>SCAN QR DI DALAM PAKET KAMU</b>
+        <p>1 QR buat semua buyer. Ada di dalam paket.</p><img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://bodo-box.com/video"
+          style="width:130px;">
+        <p>bodo-box.com/video</p><button onclick="document.getElementById('formVideoBuyer').scrollIntoView()">KIRIM
+          VIDEO</button> <button onclick="document.getElementById('videoMitraList').scrollIntoView()">LIAT VIDEO
+          MITRA</button>
+      </div>
+      <div id="formVideoBuyer" class="card"><b>KIRIM VIDEO - PILIH SALAH SATU</b>
+        <div style="margin:8px 0;"><button id="optUnboxing" onclick="pilihJenisVideo('unboxing')">VIDEO
+            UNBOXING</button> <button id="optTanam" onclick="pilihJenisVideo('tanam')">VIDEO TANAM</button></div><input
+          id="vidNama" class="input" placeholder="Nama Buyer *"><input id="vidWA" class="input"
+          placeholder="No WA Buyer *"><input id="vidOrder" class="input" placeholder="No Order BB-001 *"><input
+          id="vidJudul" class="input" placeholder="Judul Video"><input type="file" id="vidFile" accept="video/*"
+          class="input"><textarea id="vidCerita" class="input"
+          placeholder="Cerita singkat video kamu..."></textarea><button class="btnp" onclick="kirimVideoBuyer()">KIRIM
+          VIDEO KE ADMIN CMS</button>
+        <p id="statusVideo"></p>
+      </div>
+      <div class="card" style="border:2px dashed #C62828;"><b>CMS ADMIN - VIDEO BUYER MASUK</b>
+        <p>Admin klik Setuju / Tolak, terus Kirim Notif WA (Gratis).</p>
+        <div id="cmsVideoList" class="empty">Belum ada video buyer yang masuk.</div>
+      </div>
+      <div id="videoMitraList" class="card"><b>VIDEO MITRA - LIAT HABIS SCAN QR</b>
+        <p>Bibit ini ditanam dari 10% laba pembelian kamu & buyer lain.</p>
+        <div id="gridVideoMitra" class="empty">Belum ada video Mitra. Video asli dari petani akan tampil di sini.</div>
+      </div>
+      <div class="card"><b>VIDEO UNBOXING BUYER YANG UDAH LIVE</b>
+        <div id="gridVideo" class="empty">Belum ada video buyer yang LIVE. Video pertama akan tampil di sini setelah
+          Admin setujui.</div>
+      </div>
+    </div>
+
+    <!-- TESTIMONI -->
+    <div id="testi" class="section">
+      <section id="testimoni" style="font-family:sans-serif;max-width:800px;margin:0 auto;padding:10px;">
+        <h2 style="text-align:center;font-size:28px;line-height:1.2;">KEJUJURAN TAK KENAL DISKON,<br>APALAGI CUCI TANGAN
+          / ALIBI</h2>
+        <p style="text-align:center;color:#555;">Belum ada testimoni yang kami rekayasa. Kalo lu buyer pertama kami,
+          cerita lu yang akan jadi testimoni pertama di sini.</p>
+        <div style="background:#111;color:#fff;border-radius:16px;padding:20px;text-align:center;margin:20px 0;">
+          <div style="font-size:13px;letter-spacing:1px;opacity:.7;">REKAP JUJUR HARI INI - LIVE</div>
+          <div style="font-size:36px;font-weight:900;margin:10px 0;"><span id="totalSuara">0</span> SUARA</div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:#22c55e;padding:12px;border-radius:12px;">
+              <div>PUAS</div>
+              <div style="font-size:24px;font-weight:900;"><span id="totalPuas">0</span> (<span
+                  id="persenPuas">0</span>%)</div>
+            </div>
+            <div style="flex:1;background:#ef4444;padding:12px;border-radius:12px;">
+              <div>KECEWA</div>
+              <div style="font-size:24px;font-weight:900;"><span id="totalKecewa">0</span> (<span
+                  id="persenKecewa">0</span>%)</div>
+            </div>
+          </div>
+          <div style="font-size:12px;margin-top:10px;opacity:.7;">Terakhir update: <span id="lastUpdate">-</span> | Gak
+            ada yang kami hapus. Yang kecewa tetap kami tampilin.</div>
+        </div>
+        <div style="background:#f8f8f8;border:2px dashed #111;border-radius:16px;padding:20px;">
+          <h3 style="text-align:center;margin:0 0 15px;">LU BUYER BODO BOX? CERITAIN JUJUR!</h3><input id="namaBuyer"
+            class="input" placeholder="Nama lu - Kota (cth: Andi - Depok)"><input id="produkBuyer" class="input"
+            placeholder="Lu beli apa?"><textarea id="ceritaBuyer" rows="3" class="input"
+            placeholder="Ceritain jujur, kenapa lu PUAS / KECEWA? Wajib isi."></textarea>
+          <div style="display:flex;gap:10px;"><button onclick="kirimTestimoni('PUAS')"
+              style="flex:1;background:#22c55e;color:#fff;border:none;padding:16px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;">😍
+              PUAS</button><button onclick="kirimTestimoni('KECEWA')"
+              style="flex:1;background:#ef4444;color:#fff;border:none;padding:16px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;">😤
+              KECEWA</button></div>
+          <p style="font-size:12px;text-align:center;color:#777;">Klik sekali aja. Suara lu langsung keitung & langsung
+            tampil di bawah. Gak bisa dihapus admin.</p>
+        </div>
+        <div style="display:flex;gap:8px;margin:20px 0;overflow-x:auto;"><button onclick="filterTesti('SEMUA')"
+            style="padding:8px 14px;border-radius:20px;border:1px solid #111;background:#111;color:#fff;cursor:pointer;">Semua</button><button
+            onclick="filterTesti('PUAS')"
+            style="padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;">Puas
+            Saja</button><button onclick="filterTesti('KECEWA')"
+            style="padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;">Kecewa
+            Saja</button></div>
+        <div id="listTestimoni"></div>
+        <div style="margin-top:40px;border-top:3px solid #111;padding-top:20px;">
+          <h3>LAPORAN KEJUJURAN TAHUNAN - KAYAK LAPKEU</h3>
+          <p style="color:#555;">Tiap akhir tahun kita terbitin rekap setahun penuh. Puas berapa, Kecewa berapa, 10
+            Kecewa terbesar, apa yang udah kita benerin, dan Lapkeu versi rumus: Harga - Operasional - Modal = Laba
+            Bersih. Laba Bersih - 10% Buat Tanam - 10% CSR.</p>
+          <div style="background:#fff7ed;border:1px solid #fed7aa;padding:16px;border-radius:12px;"><b>LAPORAN 2026 -
+              BELUM TERBIT</b><br><span style="font-size:13px;">Akan terbit 31 Desember 2026. Isinya: Total Suara
+              Setahun, Total Box Terjual, Total Laba Bersih, Total 10% Buat Tanam + Total 10% CSR, dan Pernyataan
+              Founder: "Kalo gua ketahuan bohong, gua mundur dan bodo-box.com gua tutup."</span></div>
+          <div id="rekapTahunan" style="margin-top:12px;font-size:14px;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MITRA -->
+    <div id="mitra" class="section">
+      <h3>7. Mitra Box</h3><span class="viewer">👁️ Dilihat: <b id="view-mitra">0</b> kali</span>
+      <div class="card"><b style="font-size:13px;">🗺️ PETA LAHAN MITRA</b>
+        <p style="font-size:11px;color:#666;">Titik Maps sampe level kampung aja, bukan titik persis lahan demi
+          keamanan.</p><iframe src="https://www.google.com/maps?q=Ciampea,+Bogor,+Jawa+Barat&output=embed" width="100%"
+          height="220" style="border:0;border-radius:10px;" loading="lazy"></iframe>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;text-align:center;"><a
+            href="https://www.google.com/maps/search/Ciampea+Bogor" target="_blank"
+            style="background:#2D5A3A;color:#fff;padding:8px;border-radius:8px;text-decoration:none;font-size:11px;">📍
+            Ciampea</a><a href="https://www.google.com/maps/search/Cijeruk+Bogor" target="_blank"
+            style="background:#1565C0;color:#fff;padding:8px;border-radius:8px;text-decoration:none;font-size:11px;">📍
+            Cijeruk</a><a href="https://www.google.com/maps/search/Dramaga+Bogor" target="_blank"
+            style="background:#8B3A2F;color:#fff;padding:8px;border-radius:8px;text-decoration:none;font-size:11px;">📍
+            Dramaga</a></div>
+      </div>
+      <div class="card" style="background:#2B2117;color:#EADFCB;"><b style="font-size:13px;">📢 PASANG IKLAN DI
+          MITRA</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;"><button class="ad-btn"
+            onclick="pilihIklanMitra('MITRA - Banner Size 1','Rp 200.000 / 7 hari')">Size 1<br><small>Rp
+              200rb</small></button><button class="ad-btn"
+            onclick="pilihIklanMitra('MITRA - Banner Size 2','Rp 150.000 / 7 hari')">Size 2<br><small>Rp
+              150rb</small></button><button class="ad-btn"
+            onclick="pilihIklanMitra('MITRA - Banner Size 3','Rp 75.000 / 7 hari')">Size 3<br><small>Rp
+              75rb</small></button></div>
+      </div>
+     <div id="formIklanMitra" style="display:none;" class="card"><b id="judulPilihanMitra" style="font-size:13px;">Mitra Banner Size 1</b><br><small id="hargaPilihanMitra" style="color:#8B3A2F;font-weight:700;">Rp 200.000 / 7 hari</small>
+<p style="font-size:11px;background:#FFF3CD;padding:8px;border-radius:8px;margin-top:8px;">⚠️ <b>Syarat:</b> Isi form lengkap -> Pilih pembayaran -> Kirim. Iklan baru tayang setelah Admin konfirmasi pembayaran.</p><input id="ikNamaMitra" class="input" placeholder="Nama Usaha *"><input id="ikWAMitra" class="input" placeholder="No WA *"><input id="ikLinkMitra" class="input" placeholder="Link tujuan kalo iklan di-klik (IG / WA / Website)"><input id="ikTglMitra" type="date" class="input"><label style="font-size:11px;">Upload Logo / Foto:</label><input type="file" id="ikFileMitra" class="input"><label style="font-size:12px;"><b>Pilih Pembayaran:</b></label><select id="ikBayarMitra" class="input"><option>Transfer Bank - BCA 1234567890 a.n Bodo Box</option><option>QRIS - Scan di langkah berikutnya</option><option>E-Wallet - DANA / OVO / GoPay 082125431779</option><option>COD / Bayar di Tempat (Khusus Bogor)</option></select>
+<div id="qrisBoxMitra" style="display:none;text-align:center;background:#fff;border:2px dashed #111;border-radius:12px;padding:12px;margin:8px 0"><b>Scan QRIS di sini:</b><br><img src="qris.jpeg" onerror="this.onerror=null;this.src='qris.png'" style="max-width:280px;width:100%;margin-top:8px"></div>
+<label style="font-size:11px;">Upload Bukti Bayar:</label><input type="file" id="ikBuktiMitra" class="input"><button class="btnp" onclick="kirimIklanMitra(this)">KIRIM PENGAJUAN KE ADMIN →</button>
+<p id="statusIklanMitra" style="font-size:11px;text-align:center;margin-top:8px;"></p></div>
+      <div class="ad-box"><b>SLOT IKLAN MITRA - 1100x200</b><br>Belum ada iklan.</div>
+      <div id="gridMitra" class="grid"></div>
+      <div id="listMitraDetail" class="empty">Belum ada Mitra.<br><small>Mitra pertama akan tampil di sini setelah Admin
+          setujui pendaftaran.</small></div>
+      <div class="card" style="border:2px solid #2D5A3A;margin-top:10px;"><b style="font-size:13px;">📝 DAFTAR JADI
+          MITRA - PUNYA LAHAN / BISA BERTANI?</b>
+        <p style="font-size:11px;color:#666;">Punya lahan nganggur? Bisa bertani? Daftar di sini, kita hubungi via WA.
+        </p><input id="mitNama" class="input" placeholder="Nama Lengkap *"><input id="mitWA" class="input"
+          placeholder="No WA *"><input id="mitLahan" class="input" placeholder="Lokasi Lahan / Luas Lahan"><textarea
+          id="mitCerita" class="input" placeholder="Cerita lahan / pengalaman bertani..."></textarea><button
+          class="btnp" style="background:#2D5A3A;" onclick="kirimMitra()">KIRIM PENDAFTARAN MITRA →</button>
+        <p id="statusMitra" style="font-size:11px;text-align:center;margin-top:8px;"></p>
+      </div>
+    </div>
+
+
+  </div>
+  <a class="wa-float" href="https://wa.me/6281285767528?text=Halo Bodo-Box" target="_blank">💬</a>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      var el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== PRODUK - BERSIH, DARI DASHBOARD (localStorage) - GAK ADA TEMPLATE LAGI =====
+    function getProduk() { return window.produkList || []; }
+function kartuProduk(p) {
+  var foto = (p.foto || p.img || '').replace(/\\/g, '/');
+  var img = foto;
+  if(foto && foto.indexOf('http') === -1){
+    img = 'https://admin.bodo-box.com/storage/' + foto.replace(/^\/+/, '').replace(/^storage\//,'');
+  }
+  if(!foto){ img = 'https://via.placeholder.com/400?text=BODO-BOX'; }
+  var harga = parseInt(p.harga || 0);
+  var stok = p.stok != null ? p.stok : '-';
+  return '<div class="card" style="text-align:center;"><img src="' + img + '" style="width:100%;height:140px;object-fit:cover;border-radius:10px;background:#eee;" onerror="this.onerror=null;this.src=\'https://via.placeholder.com/400?text=Foto+Rusak\'"><b style="display:block;margin-top:8px;">' + (p.nama || 'Produk') + '</b><small style="color:#888;">' + (p.deskripsi || '') + '</small><br><b style="color:#8B3A2F;">Rp ' + harga.toLocaleString('id-ID') + '</b><br><small>Stok: ' + stok + ' pcs</small><br><a href="https://wa.me/6281285767528?text=' + encodeURIComponent('Halo, saya mau beli ' + (p.nama || '')) + '" target="_blank" style="display:inline-block;background:#2D5A3A;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:11px;margin-top:8px;">Beli via WA →</a></div>';
+}
+function emptyProdukHTML() { return '<div class="empty" style="grid-column:1/-1;">Belum ada produk.</div>'; }
+function renderProduk() {
+  fetch('https://admin.bodo-box.com/api/products?v='+Date.now())
+    .then(r=>r.json())
+    .then(data=>{
+      var seen={}; var bersih=[];
+      (data||[]).forEach(p=>{ var k=(p.nama||'').toLowerCase(); if(!seen[k]){seen[k]=1; bersih.push(p);} });
+      produkList = bersih;
+      var html = produkList.length ? produkList.map(kartuProduk).join('') : emptyProdukHTML();
+      var g = document.getElementById('gridProduk'); if(g) g.innerHTML = html;
+      var gb = document.getElementById('gridBeranda'); if(gb) gb.innerHTML = '';
+      var gk = document.getElementById('gridKatalog'); if(gk) gk.innerHTML = html;
+      var h = document.getElementById('hasilKatalog'); if(h) h.innerText = 'Menampilkan ' + produkList.length + ' produk';
+    });
+}
+    function filterKatalog(el) {
+var sumber = (window.produkList || []).slice();
+      var q = (document.getElementById('cariKatalog').value || '').toLowerCase();
+      var urut = el ? el.value : document.getElementById('urutKatalog').value;
+      var list = sumber.filter(function (p) {
+        var okNama = (p.nama || '').toLowerCase().includes(q);
+        var h = parseInt(p.harga || 0); var okHarga = true;
+        if (filterHargaAktif === 'murah') okHarga = h < 100000;
+        if (filterHargaAktif === 'sedang') okHarga = h >= 100000 && h <= 300000;
+        if (filterHargaAktif === 'mahal') okHarga = h > 300000;
+        return okNama && okHarga;
+      });
+      if (urut === 'murah') list.sort(function (a, b) { return parseInt(a.harga || 0) - parseInt(b.harga || 0); });
+      if (urut === 'mahal') list.sort(function (a, b) { return parseInt(b.harga || 0) - parseInt(a.harga || 0); });
+      if (urut === 'nama') list.sort(function (a, b) { return (a.nama || '').localeCompare(b.nama || ''); });
+      document.getElementById('gridKatalog').innerHTML = list.length ? list.map(kartuProduk).join('') : '<div class="empty" style="grid-column:1/-1;">Produk tidak ditemukan / Belum ada produk.</div>';
+      document.getElementById('hasilKatalog').innerText = 'Menampilkan ' + list.length + ' produk';
+    }
+
+    // ===== KALKULATOR =====
+    function hitungBagiHasil() {
+      var modal = parseInt(document.getElementById('calcModal').value || 0);
+      var jual = parseInt(document.getElementById('calcJual').value || 0);
+      if (!modal || !jual) { document.getElementById('hasilBagiHasil').innerHTML = 'Isi modal & harga jual dulu untuk liat bagi hasil.'; return; }
+      var laba = jual - modal;
+      var tanam = Math.round(laba * 0.1);
+      var csr = Math.round(laba * 0.1);
+      var seller = Math.round(laba * 0.4);
+      var bodo = Math.round(laba * 0.4);
+      document.getElementById('hasilBagiHasil').innerHTML = 'Laba Bersih: <b>Rp ' + laba.toLocaleString('id-ID') + '</b><br>🌱 Dana Tanam 10%: Rp ' + tanam.toLocaleString('id-ID') + '<br>🧡 CSR 10%: Rp ' + csr.toLocaleString('id-ID') + '<br>👤 Seller 40%: Rp ' + seller.toLocaleString('id-ID') + '<br>📦 Bodo-Box 40%: Rp ' + bodo.toLocaleString('id-ID') + '<br><small>Rumus kunci: Laba Bersih - 10% Tanam - 10% CSR = Sisa dibagi Seller & Bodo-Box.</small>';
+    }
+
+    // ===== IKLAN =====
+    // ===== IKLAN - BARU, BENERAN NGIRIM KE ADMIN =====
+function pilihIklan(judul, harga) { document.getElementById('formIklan').style.display = 'block'; document.getElementById('judulPilihan').innerText = judul; document.getElementById('hargaPilihan').innerText = harga; }
+function pilihIklanKatalog(judul, harga) { document.getElementById('formIklanKatalog').style.display = 'block'; document.getElementById('judulPilihanKatalog').innerText = judul; document.getElementById('hargaPilihanKatalog').innerText = harga; }
+function pilihIklanSeller(judul, harga) { document.getElementById('formIklanSeller').style.display = 'block'; document.getElementById('judulPilihanSeller').innerText = judul; document.getElementById('hargaPilihanSeller').innerText = harga; }
+function pilihIklanRT(judul, harga) { document.getElementById('formIklanRT').style.display = 'block'; document.getElementById('judulPilihanRT').innerText = judul; document.getElementById('hargaPilihanRT').innerText = harga; }
+function pilihIklanTrans(judul, harga) { document.getElementById('formIklanTrans').style.display = 'block'; document.getElementById('judulPilihanTrans').innerText = judul; document.getElementById('hargaPilihanTrans').innerText = harga; }
+function pilihIklanMitra(judul, harga) { document.getElementById('formIklanMitra').style.display = 'block'; document.getElementById('judulPilihanMitra').innerText = judul; document.getElementById('hargaPilihanMitra').innerText = harga; }
+async function kirimKeAdmin(namaId, waId, linkId, tglId, bayarId, fileId, buktiId, statusId, jenis) {
+  var nama = document.getElementById(namaId).value.trim();
+  var wa = document.getElementById(waId).value.trim();
+  var status = document.getElementById(statusId);
+  if (!nama || !wa) { alert('Isi Nama Usaha & WA dulu bro!'); return; }
+  status.innerText = '⏳ Lagi ngirim ke Admin...';
+  var fd = new FormData();
+  fd.append('jenis', jenis);
+  fd.append('nama_usaha', nama);
+  fd.append('wa', wa);
+  fd.append('link', document.getElementById(linkId) ? document.getElementById(linkId).value : '');
+  fd.append('tanggal', document.getElementById(tglId) ? document.getElementById(tglId).value : '');
+ var paketEl = document.getElementById(jenis.indexOf('Realtime')>-1 ? 'judulPilihanRT' : jenis.indexOf('Mitra')>-1 ? 'judulPilihanMitra' : jenis.indexOf('Seller')>-1 ? 'judulPilihanSeller' : 'judulPilihan');
+var hargaEl = document.getElementById(jenis.indexOf('Realtime')>-1 ? 'hargaPilihanRT' : jenis.indexOf('Mitra')>-1 ? 'hargaPilihanMitra' : jenis.indexOf('Seller')>-1 ? 'hargaPilihanSeller' : 'hargaPilihan');
+fd.append('paket', paketEl ? paketEl.innerText : '');
+fd.append('harga', hargaEl ? hargaEl.innerText : '');
+  fd.append('pembayaran', document.getElementById(bayarId) ? document.getElementById(bayarId).value : '');
+// Cari file dari form mana pun yang lagi keisi, gak usah pake ID
+// Cari form yang lagi kebuka doang, jangan ambil dari form yang ke-hide
+
+function fileKeBase64(file){
+  return new Promise(function(resolve){
+    if(!file) return resolve('');
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function(){
+      var max = 800;
+      var w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      if(h > max){ w = w * max / h; h = max; }
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.7));
+    };
+    img.onerror = function(){ resolve(''); };
+    img.src = url;
+  });
+}
+var logoInput = document.getElementById(fileId);
+var buktiInput = document.getElementById(buktiId);
+var logoFile = logoInput && logoInput.files[0] ? logoInput.files[0] : null;
+var buktiFile = buktiInput && buktiInput.files[0] ? buktiInput.files[0] : null;
+var logoB64 = await fileKeBase64(logoFile);
+var buktiB64 = await fileKeBase64(buktiFile);
+if(logoB64){ fd.append('logo_base64', logoB64); }
+if(buktiB64){ fd.append('bukti_base64', buktiB64); }
+  try {
+    var res = await fetch('https://admin.bodo-box.com/api/iklan', { method: 'POST', body: fd });
+    if (!res.ok) throw new Error('Server balas ' + res.status);
+    status.innerText = '✅ Berhasil! Pengajuan ' + jenis + ' terkirim ke Admin.';
+  } catch(e) {
+    status.innerText = '⚠️ API belum nyala, dialihin ke WA Admin...';
+    var pesan = 'Halo Admin, mau pasang iklan ' + jenis + ':%0AUsaha: ' + encodeURIComponent(nama) + '%0AWA: ' + encodeURIComponent(wa) + '%0APaket: ' + encodeURIComponent(document.getElementById('judulPilihan').innerText);
+    window.open('https://wa.me/6285888777796?text=' + pesan, '_blank');
+  }
+}
+async function kirimIklan(btn) {
+  var wadah = btn.closest('div');
+  while (wadah && wadah.querySelectorAll('input[type="file"]').length === 0) wadah = wadah.parentElement;
+  if (!wadah) wadah = document;
+
+  var nama = document.getElementById('ikNama') ? document.getElementById('ikNama').value.trim() : '';
+  var wa = document.getElementById('ikWA') ? document.getElementById('ikWA').value.trim() : '';
+  var status = document.getElementById('statusIklan');
+  if (!nama || !wa) { alert('Isi Nama Usaha & WA dulu bro!'); return; }
+  if (status) status.innerText = '⏳ Lagi ngirim ke Admin...';
+
+  function fileKeBase64(file) {
+    return new Promise(function(resolve){
+      if (!file) return resolve('');
+      var r = new FileReader();
+      r.onload = function(){ resolve(r.result); };
+      r.readAsDataURL(file);
+    });
+  }
+
+  var files = wadah.querySelectorAll('input[type="file"]');
+  var logoB64 = files[0] && files[0].files[0] ? await fileKeBase64(files[0].files[0]) : '';
+  var buktiB64 = files[1] && files[1].files[0] ? await fileKeBase64(files[1].files[0]) : '';
+
+  var fd = new FormData();
+  fd.append('nama_usaha', nama);
+  fd.append('wa', wa);
+  fd.append('link', document.getElementById('ikLink') ? document.getElementById('ikLink').value : '');
+  fd.append('tanggal', document.getElementById('ikTgl') ? document.getElementById('ikTgl').value : '');
+  fd.append('paket', document.getElementById('judulPilihan') ? document.getElementById('judulPilihan').innerText : '');
+  fd.append('harga', document.getElementById('hargaPilihan') ? document.getElementById('hargaPilihan').innerText : '');
+  fd.append('pembayaran', document.getElementById('ikBayar') ? document.getElementById('ikBayar').value : '');
+  if (logoB64) fd.append('logo_base64', logoB64);
+  if (buktiB64) fd.append('bukti_base64', buktiB64);
+
+  try {
+    var res = await fetch('https://admin.bodo-box.com/api/iklan', { method: 'POST', body: fd });
+    if (!res.ok) throw new Error('Server balas ' + res.status);
+    if (status) status.innerText = '✅ Berhasil! Terkirim ke Admin.';
+  } catch(e) {
+    if (status) status.innerText = '⚠️ Gagal: ' + e.message;
+  }
+}
+async function kirimIklanKatalog(btn) {
+  var nama = document.getElementById('ikNamaK').value.trim();
+  var wa = document.getElementById('ikWAK').value.trim();
+  var status = document.getElementById('statusIklanKatalog');
+  if (!nama || !wa) { alert('Isi Nama Usaha & WA dulu bro!'); return; }
+  if (status) status.innerText = '⏳ Lagi ngirim ke Admin...';
+  function fileKeBase64(file) {
+    return new Promise(function(resolve){
+      if (!file) return resolve('');
+      var r = new FileReader();
+      r.onload = function(){ resolve(r.result); };
+      r.readAsDataURL(file);
+    });
+  }
+  var logoB64 = await fileKeBase64(document.getElementById('ikFileK').files[0]);
+  var buktiB64 = await fileKeBase64(document.getElementById('ikBuktiK').files[0]);
+  var fd = new FormData();
+  fd.append('jenis', 'Iklan Katalog');
+  fd.append('nama_usaha', nama);
+  fd.append('wa', wa);
+  fd.append('link', document.getElementById('ikLinkK').value);
+  fd.append('tanggal', document.getElementById('ikTglK').value);
+  fd.append('paket', document.getElementById('judulPilihanKatalog').innerText);
+  fd.append('harga', document.getElementById('hargaPilihanKatalog').innerText);
+  fd.append('pembayaran', document.getElementById('ikBayarK').value);
+  if (logoB64) { fd.append('logo_base64', logoB64); fd.append('logo', document.getElementById('ikFileK').files[0]); }
+  if (buktiB64) { fd.append('bukti_base64', buktiB64); fd.append('bukti_bayar', document.getElementById('ikBuktiK').files[0]); }
+  try {
+    var res = await fetch('https://admin.bodo-box.com/api/iklan', { method: 'POST', body: fd });
+    if (!res.ok) throw new Error('Server balas ' + res.status);
+    if (status) status.innerText = '✅ Berhasil! Pengajuan Iklan Katalog terkirim ke Admin.';
+  } catch(e) {
+    if (status) status.innerText = '⚠️ API belum nyala, dialihin ke WA Admin...';
+    window.open('https://wa.me/6285888777796?text=' + encodeURIComponent('Halo Admin, mau pasang iklan Iklan Katalog:%0AUsaha: ' + nama + '%0AWA: ' + wa), '_blank');
+  }
+}
+function kirimIklanSeller() { kirimKeAdmin('ikNama','ikWA','ikLink','ikTgl','ikBayar','ikFile','ikBukti','statusIklanSeller','Iklan Seller'); }
+function kirimIklanRT() { kirimKeAdmin('ikNamaRT','ikWART','ikLinkRT','ikTglRT','ikBayarRT','ikFileRT','ikBuktiRT','statusIklanRT','Iklan Realtime'); }
+async function kirimIklanTrans(btn) {
+  var nama = document.getElementById('ikNamaTrans').value.trim();
+  var wa = document.getElementById('ikWATrans').value.trim();
+  var status = document.getElementById('statusIklanTrans');
+  if (!nama || !wa) { alert('Isi Nama Usaha & WA dulu bro!'); return; }
+  if (status) status.innerText = '⏳ Lagi ngirim ke Admin...';
+  function fileKeBase64(file) {
+    return new Promise(function(resolve){
+      if (!file) return resolve('');
+      var r = new FileReader();
+      r.onload = function(){ resolve(r.result); };
+      r.readAsDataURL(file);
+    });
+  }
+  var logoFile = document.getElementById('ikFileTrans').files[0];
+  var buktiFile = document.getElementById('ikBuktiTrans').files[0];
+  var logoB64 = await fileKeBase64(logoFile);
+  var buktiB64 = await fileKeBase64(buktiFile);
+  var fd = new FormData();
+  fd.append('jenis', 'Iklan Transparency');
+  fd.append('nama_usaha', nama);
+  fd.append('wa', wa);
+  fd.append('link', document.getElementById('ikLinkTrans').value);
+  fd.append('tanggal', document.getElementById('ikTglTrans').value);
+  fd.append('paket', document.getElementById('judulPilihanTrans').innerText);
+  fd.append('harga', document.getElementById('hargaPilihanTrans').innerText);
+  fd.append('pembayaran', document.getElementById('ikBayarTrans').value);
+  if (logoB64) { fd.append('logo_base64', logoB64); fd.append('logo', logoFile); }
+  if (buktiB64) { fd.append('bukti_base64', buktiB64); fd.append('bukti_bayar', buktiFile); }
+  try {
+    var res = await fetch('https://admin.bodo-box.com/api/iklan', { method: 'POST', body: fd });
+    if (!res.ok) throw new Error('Server balas ' + res.status);
+    if (status) status.innerText = '✅ Berhasil! Pengajuan Iklan Transparency terkirim ke Admin.';
+  } catch(e) {
+    if (status) status.innerText = '⚠️ API belum nyala, dialihin ke WA Admin...';
+    var pesan = 'Halo Admin, mau pasang iklan Iklan Transparency:%0AUsaha: ' + encodeURIComponent(nama) + '%0AWA: ' + encodeURIComponent(wa) + '%0APaket: ' + encodeURIComponent(document.getElementById('judulPilihanTrans').innerText);
+    window.open('https://wa.me/6285888777796?text=' + pesan, '_blank');
+  }
+}
+function kirimIklanMitra() { kirimKeAdmin('ikNamaMitra','ikWAMitra','ikLinkMitra','ikTglMitra','ikBayarMitra','ikFileMitra','ikBuktiMitra','statusIklanMitra','Iklan Mitra'); }
+    // ===== VIDEO - BERSIH, GAK ADA CONTOH PALSU =====
+    var jenisVideoPilihan = 'unboxing';
+    function pilihJenisVideo(jenis) {
+      jenisVideoPilihan = jenis;
+      document.getElementById('optUnboxing').style.background = jenis === 'unboxing' ? '#E8F5E9' : '#fff';
+      document.getElementById('optTanam').style.background = jenis === 'tanam' ? '#E8F5E9' : '#fff';
+    }
+    function kirimVideoBuyer() {
+      var nama = document.getElementById('vidNama').value;
+      var wa = document.getElementById('vidWA').value;
+      var order = document.getElementById('vidOrder').value;
+      if (!nama || !wa || !order) { alert('Isi Nama, WA & No Order dulu bro!'); return; }
+      var list = JSON.parse(localStorage.getItem('videoBuyerMasuk') || '[]');
+      list.push({ nama: nama, wa: wa, order: order, judul: document.getElementById('vidJudul').value, jenis: jenisVideoPilihan, waktu: new Date().toLocaleString('id-ID') });
+      localStorage.setItem('videoBuyerMasuk', JSON.stringify(list));
+      document.getElementById('statusVideo').innerText = 'Video ' + jenisVideoPilihan + ' terkirim ke CMS Admin! Tunggu notif WA ya.';
+      renderCMSVideo();
+    }
+    function renderCMSVideo() {
+      var masuk = JSON.parse(localStorage.getItem('videoBuyerMasuk') || '[]');
+      var el = document.getElementById('cmsVideoList');
+      if (!masuk.length) { el.innerHTML = '<div class="empty">Belum ada video buyer yang masuk.</div>'; return; }
+      el.innerHTML = masuk.map(function (v, i) {
+        return '<div style="border:1px solid #ddd;padding:10px;margin-bottom:8px;border-radius:10px;"><b>' + (v.judul || '(Tanpa Judul)') + '</b><br><small>' + v.nama + ' | No Order: ' + v.order + ' | Jenis: ' + v.jenis + '</small><br><br><button onclick="setujuVideo(' + i + ')" style="background:#2D5A3A;color:#fff;padding:8px;border:none;border-radius:8px;">SETUJU / LIVE</button> <button onclick="tolakVideo(' + i + ')" style="background:#C62828;color:#fff;padding:8px;border:none;border-radius:8px;">TOLAK</button> <button onclick="kirimNotifWA(' + i + ')" style="background:#25D366;color:#fff;padding:8px;border:none;border-radius:8px;">KIRIM NOTIF WA (Gratis)</button><div id="alasanTolak-' + i + '" style="display:none;margin-top:8px;"><select id="alasanSelect-' + i + '"><option>Video terlalu gelap, coba di tempat terang</option><option>Suara gak jelas, coba ngomong lebih deket HP</option><option>Bukan video unboxing / tanam, coba kirim ulang yang sesuai</option><option>Video terlalu goyang / blur, coba pegang HP lebih stabil</option></select><button onclick="kirimTolakWA(' + i + ')" style="background:#C62828;color:#fff;padding:8px;border:none;border-radius:8px;margin-top:6px;">Kirim Alasan Tolak via WA</button></div></div>';
+      }).join('');
+    }
+    function setujuVideo(i) { alert('Video ke-' + (i + 1) + ' DISETUJUI & LIVE! Klik Kirim Notif WA biar buyer tau.'); }
+    function tolakVideo(i) { document.getElementById('alasanTolak-' + i).style.display = 'block'; }
+    function kirimNotifWA(i) { var pesan = encodeURIComponent('Halo, video kamu udah LIVE di Bodo-Box! Makasih udah jujur. Liat di: bodo-box.com/video - Bodo-Box'); window.open('https://wa.me/6281285767528?text=' + pesan, '_blank'); }
+    function kirimTolakWA(i) { var alasan = document.getElementById('alasanSelect-' + i).value; var pesan = encodeURIComponent('Halo, maaf video kamu belum bisa tayang karena: ' + alasan + '. Coba kirim ulang ya! - Bodo-Box'); window.open('https://wa.me/6281285767528?text=' + pesan, '_blank'); }
+    function renderVideoLists() {
+      // Video Mitra & Buyer LIVE sekarang dari data asli aja, bukan contoh. Kalo belum ada, biarin empty di HTML.
+      document.getElementById('gridVideoMitra').innerHTML = '<div class="empty">Belum ada video Mitra. Video asli dari petani akan tampil di sini.</div>';
+      document.getElementById('gridVideo').innerHTML = '<div class="empty">Belum ada video buyer yang LIVE.</div>';
+    }
+
+    // ===== TESTIMONI =====
+    var dataTesti = JSON.parse(localStorage.getItem('bodo_testimoni') || '[]');
+    var filterAktif = 'SEMUA';
+    function kirimTestimoni(status) {
+      var nama = document.getElementById('namaBuyer').value.trim();
+      var produk = document.getElementById('produkBuyer').value.trim();
+      var cerita = document.getElementById('ceritaBuyer').value.trim();
+      if (!nama || !produk || !cerita) { alert('Bro, isi semua dulu. Nama, produk, sama cerita jujurnya wajib.'); return; }
+      var item = { nama: nama, produk: produk, cerita: cerita, status: status, waktu: new Date().toLocaleString('id-ID') };
+      dataTesti.unshift(item);
+      localStorage.setItem('bodo_testimoni', JSON.stringify(dataTesti));
+      document.getElementById('namaBuyer').value = ''; document.getElementById('produkBuyer').value = ''; document.getElementById('ceritaBuyer').value = '';
+      renderTesti();
+    }
+    function filterTesti(f) { filterAktif = f; renderTesti(); }
+    function renderTesti() {
+      var total = dataTesti.length;
+      var puas = dataTesti.filter(function (x) { return x.status === 'PUAS'; }).length;
+      var kecewa = total - puas;
+      document.getElementById('totalSuara').innerText = total;
+      document.getElementById('totalPuas').innerText = puas;
+      document.getElementById('totalKecewa').innerText = kecewa;
+      document.getElementById('persenPuas').innerText = total ? Math.round(puas / total * 100) : 0;
+      document.getElementById('persenKecewa').innerText = total ? Math.round(kecewa / total * 100) : 0;
+      document.getElementById('lastUpdate').innerText = total ? dataTesti[0].waktu : '-';
+      var list = dataTesti.filter(function (x) { return filterAktif === 'SEMUA' || x.status === filterAktif; });
+      document.getElementById('listTestimoni').innerHTML = list.length ? list.map(function (x) { return '<div style="border:1px solid #eee;border-radius:14px;padding:16px;margin-bottom:12px;border-left:6px solid ' + (x.status === 'PUAS' ? '#22c55e' : '#ef4444') + '"><div style="display:flex;justify-content:space-between;font-size:12px;color:#888;"><b style="color:#111;font-size:14px;">' + x.nama + ' - ' + x.status + '</b><span>' + x.waktu + '</span></div><div style="font-size:13px;color:#555;margin:4px 0;">Beli: ' + x.produk + '</div><div style="font-size:15px;line-height:1.5;">"' + x.cerita + '"</div></div>'; }).join('') : '<div style="text-align:center;padding:30px;background:#f9f9f9;border-radius:14px;">BELUM ADA TESTIMONI YANG KAMI REKAYASA.<br><span style="font-size:13px;color:#777;">Kalo lu buyer pertama kami, cerita lu yang akan jadi testimoni pertama di sini.</span></div>';
+      var tahunIni = new Date().getFullYear();
+      document.getElementById('rekapTahunan').innerHTML = 'Rekap ' + tahunIni + ' (Otomatis dari tombol di atas): Total <b>' + total + '</b> suara | Puas <b>' + puas + '</b> | Kecewa <b>' + kecewa + '</b>. Ini yang akan masuk ke Laporan Kejujuran Tahunan.';
+    }
+
+    // ===== INIT =====
+    renderProduk();
+    hitungBagiHasil();
+    renderCMSVideo();
+    renderVideoLists();
+    renderTesti();
+  </script>
+  <script>
+
+function renderProduk() {
+  localStorage.removeItem('bodo_produk'); // HAPUS SAMPAH DOBEL DI HP USER
+  fetch('https://admin.bodo-box.com/api/products?t=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      // PAKSA UNIK
+      let bersih = [];
+      let seen = new Set();
+      (data||[]).forEach(p => {
+        let key = (p.id || p.nama || '').toString().toLowerCase();
+        if(!seen.has(key)){ seen.add(key); bersih.push(p); }
+      });
+      produkList = bersih.map(p => ({
+  id: p.id, nama: p.nama, harga: p.harga,
+  deskripsi: p.deskripsi, desc: p.deskripsi,
+  foto: p.foto, img: 'https://admin.bodo-box.com/storage/'+(p.foto||''),
+  stok: p.stok ?? '-'
+}));
+      let html = produkList.length ? produkList.map(kartuProduk).join('') : emptyProdukHTML();
+      document.getElementById('gridProduk').innerHTML = html;
+      document.getElementById('gridBeranda').innerHTML = html;
+      document.getElementById('gridKatalog').innerHTML = html;
+      document.getElementById('hasilKatalog').innerText = 'Menampilkan '+produkList.length+' produk';
+    });
+}
+</script>
+<script>
+// === HAMBURGER PUTIH BODO-BOX FINAL ===
+function closeMenu(){
+  var m = document.getElementById('navMenu');
+  if(m) m.classList.remove('active');
+}
+function toggleMenu(){
+  var m = document.getElementById('navMenu');
+  if(m) m.classList.toggle('active');
+}
+document.addEventListener('DOMContentLoaded', function(){
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('navMenu');
+  if(!ham) return;
+  
+  ham.addEventListener('click', function(e){
+    e.stopPropagation();
+    menu.classList.toggle('active');
+  });
+  
+  document.addEventListener('click', function(e){
+    if(!menu.contains(e.target) && !ham.contains(e.target)){
+      menu.classList.remove('active');
+    }
+  });
+});
+</script>
+<!-- TOMBOL HAMBURGER DARURAT - PASTI MUNCUL -->
+<button id="btnMenuDarurat" onclick="event.stopPropagation(); if(document.getElementById('navMenu').classList.contains('active')){ tutupMenuTotal(); } else { bukaMenuTotal(); }" style="position:fixed !important; top:12px !important; right:12px !important; z-index:1000000 !important; width:48px !important; height:48px !important; background:#FFFEF0 !important; color:#111 !important; font-size:26px !important; border:1px solid #ddd !important; border-radius:10px !important; cursor:pointer !important;">☰</button>
+<style>
+  #navMenu{ transition:right 0.35s ease !important; }
+  #navMenu.active{ right:0 !important; }
+</style>
+
+</script>
+<script>
+// KLIK MENU APAPUN = LANGSUNG KETUTUP
+document.addEventListener('DOMContentLoaded', function(){
+  var semuaTombol = document.querySelectorAll('#navMenu .mbtn');
+  semuaTombol.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      // Tutup menu dulu, baru jalanin yang lain
+      if(typeof tutupMenuTotal === 'function'){
+        tutupMenuTotal();
+      } else {
+        var m = document.getElementById('navMenu');
+        var o = document.getElementById('menuOverlay');
+        if(m){ m.classList.remove('active'); m.style.right='-400px'; }
+        if(o){ o.style.display='none'; }
+      }
+    });
+  });
+});
+</script>
+<style>
+  /* Splash harus di atas hamburger PAS MUNCUL, tapi minggir total PAS ILANG */
+  [id*="splash"], [id*="intro"], [class*="splash"], [class*="intro"]{
+    z-index:2000000 !important;
+  }
+  [id*="splash"][style*="opacity: 0"], [id*="intro"][style*="opacity: 0"],
+  [class*="splash"][style*="opacity: 0"], [class*="intro"][style*="opacity: 0"]{
+    pointer-events:none !important;
+    visibility:hidden !important;
+  }
+</style>
+<!-- OVERLAY + FUNGSI BUKA TUTUP MENU -->
+<div id="menuOverlay" onclick="tutupMenuTotal()" style="position:fixed !important; inset:0 !important; background:rgba(0,0,0,0.45) !important; z-index:999998 !important; display:none !important;"></div>
+
+<script>
+  function closeMenu(){ tutupMenuTotal(); }
+function tutupMenuTotal(){
+  var m = document.getElementById('navMenu');
+  var o = document.getElementById('menuOverlay');
+  if(m){ m.classList.remove('active'); m.style.right='-400px'; }
+  if(o){ o.style.display='none'; }
+}
+function bukaMenuTotal(){
+  var m = document.getElementById('navMenu');
+  var o = document.getElementById('menuOverlay');
+  if(m){ m.classList.add('active'); m.style.right='0px'; }
+  if(o){ o.style.display='block'; }
+}
+// Biar closeMenu() yang lama juga ikut nutup overlay
+window.closeMenu = tutupMenuTotal;
+window.toggleMenu = bukaMenuTotal;
+window.toggleNav = bukaMenuTotal;
+
+// Paksa semua hamburger asli biar manggil bukaMenuTotal
+document.querySelectorAll('.hamburger, #hamburger, .menu-toggle, .nav-toggle').forEach(function(h){
+  h.onclick = function(e){ e.stopPropagation(); bukaMenuTotal(); };
+});
+
+// Klik di luar menu = ketutup
+document.addEventListener('click', function(e){
+  var m = document.getElementById('navMenu');
+  if(!m || !m.classList.contains('active')) return;
+  if(m.contains(e.target)) return;
+  if(e.target.closest && (e.target.closest('#btnMenuDarurat') || e.target.closest('#hamburger'))) return;
+  tutupMenuTotal();
+});
+
+// Klik tombol menu apapun (Beranda, Katalog, dll) = langsung ketutup
+document.querySelectorAll('#navMenu .mbtn').forEach(function(btn){
+  btn.addEventListener('click', function(){ tutupMenuTotal(); });
+});
+</script>
+<div id="menuOverlay" onclick="tutupMenuTotal()" style="position:fixed !important; inset:0 !important; background:rgba(0,0,0,0.45) !important; z-index:999998 !important; display:none !important;"></div>
+
+<script>
+function tutupMenuTotal(){
+  var m = document.getElementById('navMenu');
+  var o = document.getElementById('menuOverlay');
+  if(m){ m.classList.remove('active'); m.style.right='-400px'; }
+  if(o){ o.style.display='none'; }
+}
+function bukaMenuTotal(){
+  var m = document.getElementById('navMenu');
+  var o = document.getElementById('menuOverlay');
+  if(m){ m.classList.add('active'); m.style.right='0px'; }
+  if(o){ o.style.display='block'; }
+}
+window.closeMenu = tutupMenuTotal;
+</script>
+<style>
+#navMenu{ z-index:999999 !important; }
+#menuOverlay{ z-index:999998 !important; }
+#btnMenuDarurat{ z-index:1000000 !important; }
+</style>
+<!-- POPUP DETAIL PRODUK -->
+<div id="produkModal" onclick="if(event.target===this) tutupPopupProduk()" style="position:fixed !important; inset:0 !important; background:rgba(0,0,0,0.6) !important; z-index:1000001 !important; display:none !important; align-items:center !important; justify-content:center !important; padding:16px !important;">
+  <div style="background:#fff !important; width:100% !important; max-width:420px !important; border-radius:18px !important; overflow:hidden !important; max-height:90vh !important; overflow-y:auto !important;" onclick="event.stopPropagation()">
+    <div style="position:relative !important;">
+      <img id="popupImg" src="" style="width:100% !important; height:280px !important; object-fit:cover !important; display:block !important;">
+      <button onclick="tutupPopupProduk()" style="position:absolute !important; top:10px !important; right:10px !important; width:36px !important; height:36px !important; border-radius:50% !important; border:none !important; background:#fff !important; font-size:18px !important; cursor:pointer !important;">✕</button>
+    </div>
+    <div style="padding:18px !important;">
+      <h3 id="popupNama" style="font-size:20px !important; margin:0 0 6px 0 !important; color:#111 !important;"></h3>
+      <p id="popupDesc" style="font-size:14px !important; color:#555 !important; margin:0 0 10px 0 !important; line-height:1.5 !important;"></p>
+      <p id="popupHarga" style="font-size:19px !important; font-weight:800 !important; color:#8a1c1c !important; margin:0 0 4px 0 !important;"></p>
+      <p id="popupStok" style="font-size:13px !important; color:#666 !important; margin:0 0 16px 0 !important;"></p>
+      <a id="popupWA" href="#" target="_blank" style="display:block !important; text-align:center !important; background:#1e4d2b !important; color:#fff !important; padding:13px !important; border-radius:999px !important; text-decoration:none !important; font-weight:700 !important;">Beli via WA →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function tutupPopupProduk(){
+  document.getElementById('produkModal').style.display='none';
+}
+function bukaPopupProduk(nama, desc, harga, stok, img, waLink){
+  document.getElementById('popupNama').textContent = nama || 'Produk';
+  document.getElementById('popupDesc').textContent = desc || 'Hubungi kami untuk detail lengkap produk ini.';
+  document.getElementById('popupHarga').textContent = harga || '';
+  document.getElementById('popupStok').textContent = stok || '';
+  document.getElementById('popupImg').src = img || '';
+  document.getElementById('popupWA').href = waLink || 'https://wa.me/6281285767528?text=Halo, saya mau tanya produk ' + encodeURIComponent(nama || '');
+  document.getElementById('produkModal').style.display='flex';
+}
+
+// Klik kartu produk manapun = buka popup - VERSI FIX, cuma di #katalog
+document.addEventListener('click', function(e){
+  if(e.target.closest('#produkModal')) return;
+  if(e.target.closest('#navMenu')) return;
+  if(e.target.closest('#btnMenuDarurat')) return;
+  if(e.target.closest('a[href*="wa.me"]')) return;
+
+  // CUMA boleh jalan kalo kliknya di dalam area katalog
+  var areaKatalog = e.target.closest('#katalog');
+  if(!areaKatalog) return;
+
+  // Cari kartu produknya, tapi cuma naik max 4 level, gak boleh sampe BODY
+  var card = e.target.closest('#gridKatalog .card, #gridProduk .card');
+if(!card || !card.querySelector('img')) return;
+if(card.innerText.length > 800) return;
+  
+  if(card.innerText.includes('KENAPA KAMI ADA')) return;
+
+  var img = card.querySelector('img') ? card.querySelector('img').src : '';
+  var namaEl = card.querySelector('h3, h4, b, strong');
+  var nama = namaEl ? namaEl.textContent.trim() : 'Produk bodo-box';
+  var teks = card.innerText.split('\n').map(function(s){return s.trim()}).filter(function(s){return s});
+  var harga = teks.find(function(s){return s.includes('Rp')}) || '';
+  var stok = teks.find(function(s){return s.toLowerCase().includes('stok')}) || '';
+  var desc = teks.filter(function(s){return s!==nama && s!==harga && s!==stok && !s.toLowerCase().includes('beli via') && !s.toLowerCase().includes('wa')}).join(' • ');
+  var waBtn = card.querySelector('a[href*="wa.me"], a[href*="whatsapp"]');
+  var waLink = waBtn ? waBtn.href : null;
+
+  bukaPopupProduk(nama, desc, harga, stok, img, waLink);
+});
+</script>
+
+<script>
+function hapusWaxSeal(){
+  document.querySelectorAll('div, section').forEach(function(el){
+    var t = el.innerText || '';
+    // Kotaknya yang kecil, isinya ada Wax seal + Stiker wax seal
+    if(t.includes('Wax seal') && t.includes('Stiker wax seal') && t.length < 600){
+      el.style.display = 'none';
+      // Sembunyiin juga badge Dilihat: 0 kali di sebelahnya
+      var parent = el.parentElement;
+      if(parent){
+        parent.querySelectorAll('div, span').forEach(function(s){
+          if(s.textContent.includes('Dilihat:')) s.style.display = 'none';
+        });
+      }
+    }
+  });
+  // Sapu bersih semua badge Dilihat: yang masih nyisa
+  document.querySelectorAll('div, span').forEach(function(el){
+    if(el.textContent.trim().startsWith('Dilihat:')) el.style.display = 'none';
+  });
+}
+hapusWaxSeal();
+setTimeout(hapusWaxSeal, 500);
+setTimeout(hapusWaxSeal, 1500);
+</script>
+<!-- KERANJANG + CHECKOUT + PEMBAYARAN FIX -->
+<button id="btnKeranjang" onclick="bukaKeranjang()" style="position:fixed !important; bottom:20px !important; right:20px !important; z-index:1000002 !important; background:#8a1c1c !important; color:#fff !important; border:none !important; width:60px !important; height:60px !important; border-radius:50% !important; font-size:24px !important; box-shadow:0 4px 15px rgba(0,0,0,.3) !important; cursor:pointer !important;">🛒<span id="cartBadge" style="position:absolute !important; top:-5px !important; right:-5px !important; background:#ffc107 !important; color:#000 !important; font-size:12px !important; font-weight:800 !important; min-width:22px !important; height:22px !important; border-radius:999px !important; display:none !important; align-items:center !important; justify-content:center !important;">0</span></button>
+
+<div id="cartDrawer" onclick="if(event.target===this) tutupKeranjang()" style="position:fixed !important; inset:0 !important; background:rgba(0,0,0,.6) !important; z-index:1000003 !important; display:none !important; justify-content:flex-end !important;">
+  <div style="background:#fff !important; width:100% !important; max-width:420px !important; height:100% !important; display:flex !important; flex-direction:column !important;" onclick="event.stopPropagation()">
+    <div style="padding:16px !important; border-bottom:1px solid #eee !important; display:flex !important; justify-content:space-between !important; align-items:center !important;"><b style="font-size:18px !important;">🛒 Keranjang Kamu</b><button onclick="tutupKeranjang()" style="border:none !important; background:#eee !important; width:32px !important; height:32px !important; border-radius:50% !important; cursor:pointer !important;">✕</button></div>
+    <div id="cartItems" style="flex:1 !important; overflow-y:auto !important; padding:16px !important;"></div>
+    <div style="padding:16px !important; border-top:1px solid #eee !important;">
+      <div style="display:flex !important; justify-content:space-between !important; margin-bottom:12px !important;"><span>Total</span><b id="cartTotal" style="color:#8a1c1c !important;">Rp 0</b></div>
+      <button onclick="bukaCheckout()" style="width:100% !important; background:#1e4d2b !important; color:#fff !important; border:none !important; padding:13px !important; border-radius:999px !important; font-weight:700 !important; cursor:pointer !important;">Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<div id="checkoutModal" onclick="if(event.target===this) tutupCheckout()" style="position:fixed !important; inset:0 !important; background:rgba(0,0,0,.6) !important; z-index:1000004 !important; display:none !important; align-items:center !important; justify-content:center !important; padding:16px !important;">
+  <div style="background:#fff !important; width:100% !important; max-width:420px !important; border-radius:18px !important; padding:20px !important; max-height:90vh !important; overflow-y:auto !important;" onclick="event.stopPropagation()">
+    <h3 style="margin:0 0 14px 0 !important;">Checkout</h3>
+    <input id="coNama" placeholder="Nama lengkap" style="width:100% !important; padding:12px !important; margin-bottom:10px !important; border:1px solid #ddd !important; border-radius:10px !important; box-sizing:border-box !important;">
+    <input id="coWA" placeholder="No. WA (08xx)" style="width:100% !important; padding:12px !important; margin-bottom:10px !important; border:1px solid #ddd !important; border-radius:10px !important; box-sizing:border-box !important;">
+    <textarea id="coAlamat" placeholder="Alamat lengkap + patokan" rows="2" style="width:100% !important; padding:12px !important; margin-bottom:14px !important; border:1px solid #ddd !important; border-radius:10px !important; box-sizing:border-box !important;"></textarea>
+   <b style="font-size:14px !important;">Pengiriman:</b>
+<label style="display:flex !important; gap:10px !important; padding:12px !important; border:1px solid #ddd !important; border-radius:12px !important; margin:8px 0 !important; cursor:pointer !important;"><input type="radio" name="kirim" value="JNE - Reg" data-ongkir="12000" onchange="updateCoTotal()" checked> <span>🚚 <b>JNE - Reg</b> - Rp 12.000</span></label>
+<label style="display:flex !important; gap:10px !important; padding:12px !important; border:1px solid #ddd !important; border-radius:12px !important; margin:8px 0 !important; cursor:pointer !important;"><input type="radio" name="kirim" value="J&T - Reg" data-ongkir="10000" onchange="updateCoTotal()"> <span>📦 <b>J&T - Reg</b> - Rp 10.000</span></label>
+<label style="display:flex !important; gap:10px !important; padding:12px !important; border:1px solid #ddd !important; border-radius:12px !important; margin:8px 0 !important; cursor:pointer !important;"><input type="radio" name="kirim" value="SiCepat - Reg" data-ongkir="11000" onchange="updateCoTotal()"> <span>⚡ <b>SiCepat - Reg</b> - Rp 11.000</span></label>
+<label style="display:flex !important; gap:10px !important; padding:12px !important; border:1px solid #ddd !important; border-radius:12px !important; margin:8px 0 !important; cursor:pointer !important;"><input type="radio" name="kirim" value="Ambil di Tempat" data-ongkir="0" onchange="updateCoTotal()"> <span>🏠 <b>Ambil di Tempat</b> - Gratis</span></label>
+    <b style="font-size:14px !important;">Pembayaran:</b>
+    <label style="display:flex !important; gap:10px !important; padding:12px !important; border:2px solid #8a1c1c !important; border-radius:12px !important; margin:8px 0 !important; cursor:pointer !important;"><input type="radio" name="bayar" value="QRIS - Bengong.id" onchange="updateInfoBayar()" checked> <span>📱 <b>QRIS</b> - Scan, semua e-wallet bisa</span></label>
+    <label style="display:flex !important; gap:10px !important; padding:12px !important; border:1px solid #ddd !important; border-radius:12px !important; margin:8px 0 !important; cursor:pointer !important;"><input type="radio" name="bayar" value="DANA - 082125431779" onchange="updateInfoBayar()"> <span>💜 <b>DANA</b> - 0821-2543-1779</span></label>
+    <label style="display:flex !important; gap:10px !important; padding:12px !important; border:1px solid #ddd !important; border-radius:12px !important; margin:8px 0 !important; cursor:pointer !important;"><input type="radio" name="bayar" value="COD" onchange="updateInfoBayar()"> <span>💵 <b>COD</b> - Bayar di tempat</span></label>
+    <div id="infoBayar" style="background:#fff8e1 !important; border-radius:12px !important; padding:12px !important; margin:10px 0 !important; text-align:center !important;">
+      <img src="qris.jpeg" style="width:100% !important; max-width:220px !important; border-radius:10px !important;">
+      <p style="font-size:13px !important; margin:8px 0 0 0 !important; color:#333 !important;">QRIS a.n <b>Bengong.id, Elektronik</b><br>NMID: ID1026644669313<br>Scan pake DANA / OVO / GoPay / m-Banking</p>
+    </div>
+    <div id="coTotal" style="text-align:right !important; font-weight:800 !important; font-size:18px !important; color:#8a1c1c !important; margin:12px 0 !important;"></div>
+    <button onclick="buatPesanan()" style="width:100% !important; background:#8a1c1c !important; color:#fff !important; border:none !important; padding:14px !important; border-radius:999px !important; font-weight:700 !important; cursor:pointer !important;">Buat Pesanan via WA →</button>
+    <button onclick="tutupCheckout()" style="width:100% !important; background:none !important; border:none !important; padding:10px !important; margin-top:6px !important; color:#777 !important; cursor:pointer !important;">Batal</button>
+  </div>
+</div>
+
+<script>
+var CART = JSON.parse(localStorage.getItem('bodo_cart')||'[]');
+function simpanCart(){ localStorage.setItem('bodo_cart', JSON.stringify(CART)); renderCart(); }
+function hargaToNum(s){ return parseInt((s||'0').replace(/[^0-9]/g,''))||0; }
+function formatRp(n){ return 'Rp ' + n.toLocaleString('id-ID'); }
+function tambahKeranjang(nama, harga, img){
+  // TOLAK IKLAN - iklan wajib lewat form pengajuan, ga boleh masuk keranjang
+  if(nama && (nama.indexOf('Banner')>-1 || nama.indexOf('KATALOG')>-1 || nama.indexOf('Iklan')>-1 || nama.indexOf('TRANSPARENCY')>-1 || nama.indexOf('REAL-TIME')>-1 || nama.indexOf('MITRA')>-1 || nama.indexOf('SELLER')>-1)){
+    alert('Iklan ga bisa masuk keranjang bro! Isi form pengajuan di bawahnya ya.');
+    return;
+  }
+  var ada = CART.find(function(x){return x.nama==nama});
+  if(ada) ada.qty++;
+  else CART.push({nama:nama, harga:hargaToNum(harga), img:img||'', qty:1});
+  simpanCart();
+  bukaKeranjang();
+}
+function renderCart(){
+  var total=0, qty=0;
+  CART.forEach(function(x){ total+=x.harga*x.qty; qty+=x.qty; });
+  var badge=document.getElementById('cartBadge');
+  badge.textContent=qty; badge.style.display=qty>0?'flex':'none';
+  document.getElementById('cartTotal').textContent=formatRp(total);
+  var box=document.getElementById('cartItems');
+  if(!CART.length){ box.innerHTML='<p style="text-align:center;color:#888;padding:40px 0;">Keranjang masih kosong bro 😅<br>Yuk pilih produk dulu.</p>'; return; }
+  box.innerHTML = CART.map(function(x,i){
+    return '<div style="display:flex;gap:10px;margin-bottom:14px;align-items:center;"><img src="'+x.img+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px;"><div style="flex:1;"><b style="font-size:14px;">'+x.nama+'</b><br><span style="color:#8a1c1c;font-weight:700;font-size:14px;">'+formatRp(x.harga)+'</span><div style="display:flex;gap:8px;align-items:center;margin-top:4px;"><button onclick="ubahQty('+i+',-1)" style="width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff;">-</button><span>'+x.qty+'</span><button onclick="ubahQty('+i+',1)" style="width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff;">+</button></div></div><button onclick="hapusItem('+i+')" style="border:none;background:none;font-size:18px;cursor:pointer;">🗑️</button></div>';
+  }).join('');
+}
+function ubahQty(i,d){ CART[i].qty+=d; if(CART[i].qty<=0) CART.splice(i,1); simpanCart(); }
+function hapusItem(i){ CART.splice(i,1); simpanCart(); }
+function bukaKeranjang(){ renderCart(); document.getElementById('cartDrawer').style.display='flex'; }
+function tutupKeranjang(){ document.getElementById('cartDrawer').style.display='none'; }
+function bukaCheckout(){
+  if(!CART.length){ alert('Keranjang masih kosong bro!'); return; }
+  tutupKeranjang();
+  var total=0; CART.forEach(function(x){ total+=x.harga*x.qty; });
+  updateCoTotal();
+  document.getElementById('checkoutModal').style.display='flex';
+}
+function tutupCheckout(){ document.getElementById('checkoutModal').style.display='none'; }
+function updateInfoBayar(){
+  var v = document.querySelector('input[name="bayar"]:checked').value;
+  var box = document.getElementById('infoBayar');
+  if(v.includes('QRIS')){
+    box.innerHTML = '<img src="qris.jpeg" style="width:100% !important; max-width:220px !important; border-radius:10px !important;"><p style="font-size:13px !important; margin:8px 0 0 0 !important; color:#333 !important;">QRIS a.n <b>Bengong.id, Elektronik</b><br>NMID: ID1026644669313<br>Scan pake DANA / OVO / GoPay / m-Banking</p>';
+  } else if(v.includes('DANA')){
+    box.innerHTML = '<div style="font-size:14px !important;">Kirim ke DANA:<br><b style="font-size:22px !important; letter-spacing:1px !important;">0821-2543-1779</b><br><button onclick="navigator.clipboard.writeText(\'082125431779\'); alert(\'No. DANA disalin!\')" style="margin-top:8px !important; background:#108ee9 !important; color:#fff !important; border:none !important; padding:8px 16px !important; border-radius:999px !important; font-weight:700 !important;">Salin Nomor</button><p style="font-size:12px !important; color:#666 !important; margin:8px 0 0 0 !important;">Abis transfer, kirim bukti ke WA ya!</p></div>';
+  } else {
+    box.innerHTML = '<p style="font-size:14px !important; margin:0 !important;">Siapin uang pas ya bro 🙏<br>Bayar pas barang dateng.</p>';
+  }
+}
+function updateCoTotal(){
+  var subtotal=0; CART.forEach(function(x){ subtotal+=x.harga*x.qty; });
+  var k=document.querySelector('input[name="kirim"]:checked');
+  var ongkir=k ? parseInt(k.dataset.ongkir||'0') : 0;
+  document.getElementById('coTotal').textContent='Total: '+formatRp(subtotal+ongkir);
+}
+function buatPesanan(){
+  var nama=document.getElementById('coNama').value.trim();
+  var wa=document.getElementById('coWA').value.trim();
+  var alamat=document.getElementById('coAlamat').value.trim();
+  var bayar=document.querySelector('input[name="bayar"]:checked').value;
+    var kirimEl=document.querySelector('input[name="kirim"]:checked');
+  var kirim=kirimEl ? kirimEl.value : 'Belum dipilih';
+  var ongkir=kirimEl ? parseInt(kirimEl.dataset.ongkir||'0') : 0;
+  if(!nama||!wa||!alamat){ alert('Isi dulu Nama, WA, dan Alamat bro!'); return; }
+  var total=0, pesan='Halo Bodo-Box! Saya mau order:\n\n';
+  CART.forEach(function(x){ pesan+='• '+x.nama+' x'+x.qty+' - '+formatRp(x.harga*x.qty)+'\n'; total+=x.harga*x.qty; });
+  pesan+='\nTotal: '+formatRp(total+ongkir)+'\nPembayaran: '+bayar+'\nMetode Pengiriman: '+kirim+'\nOngkir: '+formatRp(ongkir)+'\n\nNama: '+nama+'\nWA: '+wa+'\nAlamat: '+alamat;
+  CART=[]; simpanCart(); tutupCheckout();
+  window.open('https://wa.me/6281285767528?text='+encodeURIComponent(pesan),'_blank');
+}
+document.querySelectorAll('#katalog div').forEach(function(card){
+  if(card.innerText && card.innerText.includes('Rp') && card.querySelector('img') && card.innerText.length < 800 && !card.querySelector('.btn-keranjang') && !card.innerText.includes('Banner') && !card.innerText.includes('KATALOG') && !card.innerText.includes('SLOT IKLAN') && !card.innerText.includes('IKLAN') && !card.closest('#formIklanKatalog') && !card.closest('.ad-box')){
+    var btn=document.createElement('button');
+    btn.className='btn-keranjang';
+    btn.textContent='+ Keranjang';
+    btn.style.cssText='width:100% !important; margin-top:8px !important; background:#ffc107 !important; border:none !important; padding:10px !important; border-radius:999px !important; font-weight:700 !important; cursor:pointer !important;';
+    btn.onclick=function(e){
+      e.stopPropagation();
+      var img=card.querySelector('img')?card.querySelector('img').src:'';
+      var nama=(card.querySelector('h3,h4,b,strong')||{}).textContent||'Produk';
+      var harga=(card.innerText.split('\n').find(function(s){return s.includes('Rp')})||'');
+      tambahKeranjang(nama.trim(), harga, img);
+    };
+    card.appendChild(btn);
+  }
+});
+renderCart();
+</script>
+<style>
+/* PINDAH KERANJANG KE SAMPING HAMBURGER */
+#btnKeranjang{
+  bottom: auto !important;
+  top: 16px !important;
+  right: 68px !important;
+  width: 46px !important;
+  height: 46px !important;
+  font-size: 20px !important;
+  background: #8a1c1c !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2) !important;
+}
+#cartBadge{
+  top: -6px !important;
+  right: -6px !important;
+}
+</style>
+<script>
+// GESER KERANJANG BIAR GAK NUMPUK HAMBURGER
+setTimeout(function(){
+  var cart = document.getElementById('btnKeranjang');
+  var burger = document.getElementById('btnMenuDarurat');
+  if(cart){
+    cart.style.bottom = 'auto';
+    cart.style.top = '16px';
+    cart.style.right = '72px';
+    cart.style.left = 'auto';
+    cart.style.width = '46px';
+    cart.style.height = '46px';
+    cart.style.fontSize = '20px';
+    cart.style.borderRadius = '12px';
+  }
+  if(burger){
+    burger.style.right = '14px';
+    burger.style.top = '16px';
+  }
+}, 300);
+</script>
+<script>
+// FIX TOMBOL + KERANJANG - PASANG ULANG TIAP 1 DETIK SAMPE MUNCUL
+function pasangTombolKeranjang(){
+  document.querySelectorAll('a, button').forEach(function(waBtn){
+    if(!waBtn.textContent.includes('Beli via WA')) return;
+    var card = waBtn.closest('div');
+    if(!card) return;
+    // Naik sampe ketemu kartu yang ada harga Rp + gambar
+    for(var i=0; i<3; i++){
+      if(card && card.querySelector('img') && card.textContent.includes('Rp')) break;
+      if(card) card = card.parentElement;
+    }
+    if(!card || card.querySelector('.btn-keranjang')) return;
+    if(card.innerText.length > 800) return;
+
+    var btn = document.createElement('button');
+    btn.className = 'btn-keranjang';
+    btn.textContent = '+ Keranjang';
+    btn.style.cssText = 'display:block !important; width:100% !important; margin:8px auto 0 auto !important; background:#ffc107 !important; border:none !important; padding:10px !important; border-radius:999px !important; font-weight:700 !important; cursor:pointer !important; font-size:14px !important;';
+    btn.onclick = function(e){
+      e.stopPropagation();
+      e.preventDefault();
+      var img = card.querySelector('img') ? card.querySelector('img').src : '';
+      var nama = (card.querySelector('h3,h4,b,strong') || {}).textContent || 'Produk';
+      var harga = (card.innerText.split('\n').find(function(s){ return s.includes('Rp') }) || '');
+      tambahKeranjang(nama.trim(), harga, img);
+    };
+    // Taro persis di bawah tombol Beli via WA
+    waBtn.parentNode.insertBefore(btn, waBtn.nextSibling);
+  });
+}
+pasangTombolKeranjang();
+setInterval(pasangTombolKeranjang, 1000);
+</script>
+<script>
+// TAMBAH TOMBOL DOWNLOAD QRIS
+function downloadQRIS(){
+  fetch('qris.jpeg')
+    .then(function(res){ return res.blob(); })
+    .then(function(blob){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'QRIS-Bodo-Box.jpg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    })
+    .catch(function(){
+      // Kalo masih gagal, buka gambarnya di tab baru, tinggal tahan -> Simpan Gambar
+      window.open('qris.jpeg', '_blank');
+      alert('Kalo download gagal, tahan gambar QRIS-nya terus pilih Simpan Gambar ya bro!');
+    });
+}
+function updateInfoBayar(){
+  var v = document.querySelector('input[name="bayar"]:checked').value;
+  var box = document.getElementById('infoBayar');
+  if(v.includes('QRIS')){
+    box.innerHTML = '<img src="qris.jpeg" style="width:100% !important; max-width:220px !important; border-radius:10px !important;"><p style="font-size:13px !important; margin:8px 0 0 0 !important; color:#333 !important;">QRIS a.n <b>Bengong.id, Elektronik</b><br>NMID: ID1026644669313<br>Scan pake DANA / OVO / GoPay / m-Banking</p><button onclick="downloadQRIS()" style="display:block !important; width:100% !important; margin-top:10px !important; background:#000 !important; color:#fff !important; padding:11px !important; border-radius:999px !important; border:none !important; font-weight:700 !important; font-size:14px !important; cursor:pointer !important;">⬇️ Download QRIS</button><p style="font-size:12px !important; color:#666 !important; margin:6px 0 0 0 !important;">Simpen dulu, bayar dari galeri</p>';
+  } else if(v.includes('DANA')){
+    box.innerHTML = '<div style="font-size:14px !important;">Kirim ke DANA:<br><b style="font-size:22px !important; letter-spacing:1px !important;">0821-2543-1779</b><br><button onclick="navigator.clipboard.writeText(\'082125431779\'); alert(\'No. DANA disalin!\')" style="margin-top:8px !important; background:#108ee9 !important; color:#fff !important; border:none !important; padding:8px 16px !important; border-radius:999px !important; font-weight:700 !important;">Salin Nomor</button><p style="font-size:12px !important; color:#666 !important; margin:8px 0 0 0 !important;">Abis transfer, kirim bukti ke WA ya!</p></div>';
+  } else {
+    box.innerHTML = '<p style="font-size:14px !important; margin:0 !important;">Siapin uang pas ya bro 🙏<br>Bayar pas barang dateng.</p>';
+  }
+}
+setTimeout(function(){
+  var radio = document.querySelector('input[name="bayar"]:checked');
+  if(radio && radio.value.includes('QRIS')) updateInfoBayar();
+}, 500);
+</script>
+<script>
+// PASTIIN TOMBOL DOWNLOAD MUNCUL PAS BUKA CHECKOUT
+var bukaCheckoutLama = bukaCheckout;
+bukaCheckout = function(){
+  bukaCheckoutLama();
+  setTimeout(function(){ if(typeof updateInfoBayar === 'function') updateInfoBayar(); }, 100);
+};
+</script>
+<script>
+function downloadQRIS(){
+  fetch('qris.jpeg').then(function(r){ return r.blob(); }).then(function(b){
+    var url = URL.createObjectURL(b);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'QRIS-Bodo-Box.jpg';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }).catch(function(){ window.open('qris.jpeg','_blank'); });
+}
+// PAKSA TOMBOL DOWNLOAD SELALU ADA
+setInterval(function(){
+  var box = document.getElementById('infoBayar');
+  if(!box) return;
+  var radio = document.querySelector('input[name="bayar"]:checked');
+  if(!radio || !radio.value.includes('QRIS')) return;
+  if(box.innerHTML.includes('Download QRIS')) return;
+  // Kalo QRIS kebuka tapi tombol download gak ada, tempel langsung
+  var btn = document.createElement('button');
+  btn.textContent = '⬇️ Download QRIS';
+  btn.onclick = downloadQRIS;
+  btn.style.cssText = 'display:block !important; width:100% !important; margin-top:10px !important; background:#000 !important; color:#fff !important; padding:11px !important; border-radius:999px !important; border:none !important; font-weight:700 !important; font-size:14px !important; cursor:pointer !important;';
+  box.appendChild(btn);
+}, 500);
+</script>
+<script>
+// PASANG LOGO MEDSOS DI MENU YANG BENER
+function pasangMedsosBener(){
+  var target = null;
+  document.querySelectorAll('div, nav, aside').forEach(function(el){
+    if(el.textContent.includes('INFORMASI FOOTER') && el.textContent.includes('Terms') && el.innerText.length < 2000){
+      target = el;
+    }
+  });
+  if(!target || document.getElementById('medsosBener')) return;
+  var div = document.createElement('div');
+  div.id = 'medsosBener';
+  div.style.cssText = 'padding:16px 0 10px 0 !important; text-align:center !important; border-top:1px solid #eee !important; margin-top:10px !important;';
+  div.innerHTML = `
+    <p style="font-size:11px !important; color:#999 !important; letter-spacing:1px !important; font-weight:700 !important; margin:0 0 10px 0 !important;">FOLLOW KAMI</p>
+    <div style="display:flex !important; gap:10px !important; justify-content:center !important;">
+      <a href="https://instagram.com/bodo.box" target="_blank" style="width:42px !important; height:42px !important; background:#E1306C !important; border-radius:50% !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:20px !important; text-decoration:none !important;">📸</a>
+      <a href="https://www.facebook.com/share/1ARCdQ9M8Z/" target="_blank" style="width:42px !important; height:42px !important; background:#1877f2 !important; border-radius:50% !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:20px !important; text-decoration:none !important;">📘</a>
+      <a href="https://www.tiktok.com/@bodo_box?is_from_webapp=1&sender_device=pc" target="_blank" style="width:42px !important; height:42px !important; background:#000 !important; border-radius:50% !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:20px !important; text-decoration:none !important;">🎵</a>
+      <a href="https://youtube.com/@BodoBox" target="_blank" style="width:42px !important; height:42px !important; background:#ff0000 !important; border-radius:50% !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:20px !important; text-decoration:none !important;">▶️</a>
+      <a href="https://wa.me/6282125431779" target="_blank" style="width:42px !important; height:42px !important; background:#25d366 !important; border-radius:50% !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:20px !important; text-decoration:none !important;">💬</a>
+    </div>`;
+  target.appendChild(div);
+}
+pasangMedsosBener();
+setInterval(pasangMedsosBener, 1000);
+</script>
+<script>
+// CEGAT KLIK MENU FOOTER BAWAAN - GANTI JADI POPUP
+/* FOOTER - BODO BOX FIX */
+var ISI_MENU_FIX = {
+  // FOOTER BAWAH
+  'footer_ig': 'IG: @bodo.box • TikTok: @bodo_box • WA: 0821-2543-1779',
+
+  // POPUP CONTACT US - BISA DI KLIK + ADA LOGO
+  'contact': {j:'Contact Us', isi:'<b>Bodo-Box</b><br>Cisarua, West Java, Indonesia<br><br><a href="https://wa.me/6282125431779" target="_blank" style="display:block;background:#f0fdf4;padding:10px;border-radius:10px;color:#111;text-decoration:none;margin-bottom:6px">📞 WA: 0821-2543-1779</a><a href="https://instagram.com/bodo.box" target="_blank" style="display:block;background:#fdf2f8;padding:10px;border-radius:10px;color:#111;text-decoration:none;margin-bottom:6px">📷 IG: @bodo.box</a><a href="https://www.facebook.com/share/1ARCdQ9M8Z/" target="_blank" style="display:block;background:#eff6ff;padding:10px;border-radius:10px;color:#111;text-decoration:none;margin-bottom:6px">📘 FB: bodobox</a><a href="https://tiktok.com/@bodo_box" target="_blank" style="display:block;background:#f5f5f5;padding:10px;border-radius:10px;color:#111;text-decoration:none;margin-bottom:6px">🎵 TikTok: @bodo_box</a><a href="https://youtube.com/@BodoBox" target="_blank" style="display:block;background:#fef2f2;padding:10px;border-radius:10px;color:#111;text-decoration:none">▶️ YT: @BodoBox</a>'},
+
+  'bantuan': {j:'Bantuan', isi:'<b>Butuh bantuan?</b><br>Hubungi kami di WA <a href="https://wa.me/6282125431779" target="_blank" style="color:#25D366;font-weight:800">0821-2543-1779</a> atau Instagram <a href="https://instagram.com/bodo.box" target="_blank" style="color:#E1306C;font-weight:800">@bodo.box</a> atau TikTok <a href="https://tiktok.com/@bodo_box" target="_blank" style="font-weight:800;color:#111">@bodo_box</a><br><br>Admin siap bantu seputar order, pengiriman & stok.'},
+
+  'help': {j:'Help', isi:'<b>Need help?</b><br>Contact us on WA <a href="https://wa.me/6282125431779" target="_blank" style="color:#25D366;font-weight:800">0821-2543-1779</a> or Instagram <a href="https://instagram.com/bodo.box" target="_blank" style="color:#E1306C;font-weight:800">@bodo.box</a> or TikTok <a href="https://tiktok.com/@bodo_box" target="_blank" style="font-weight:800;color:#111">@bodo_box</a>'},
+
+  // TOMBOL WA MELAYANG - FIX
+  'wa_chat': 'https://wa.me/6282125431779?text=Halo%20Bodo-Box%2C%20saya%20mau%20tanya%20tentang%20produknya',
+'privacy': {j:'Privacy Policy', isi:'<b>Privacy Policy - Bodo-Box</b><br><br>1. Kami hanya menyimpan data yang lu kasih pas order: nama, alamat, no WA.<br><br>2. Data lu GAK kami jual / sebar ke pihak lain.<br><br>3. Data WA hanya dipakai buat konfirmasi order & pengiriman.<br><br>4. Testimoni yang lu kirim akan tampil di halaman Testimoni dan tidak bisa dihapus.<br><br>5. Kalo mau hapus data, chat WA kami di <a href="https://wa.me/6282125431779" target="_blank" style="color:#25D366;font-weight:800">0821-2543-1779</a>.'},
+
+'terms': {j:'Terms', isi:'<b>Terms & Conditions - Bodo-Box</b><br><br>1. Semua produk yang kami jual adalah produk original sesuai deskripsi.<br><br>2. Harga bisa berubah sewaktu-waktu tanpa pemberitahuan.<br><br>3. Order dianggap sah setelah pembayaran dikonfirmasi admin.<br><br>4. Garansi sesuai yang tertera di masing-masing produk.<br><br>5. Dengan order di Bodo-Box, lu setuju sama semua ketentuan di atas.<br><br>Pertanyaan? WA <a href="https://wa.me/6282125431779" target="_blank" style="color:#25D366;font-weight:800">0821-2543-1779</a>'},
+};
+function bukaInfoMenuFix(kunci){
+  var d = ISI_MENU_FIX[kunci]; if(!d) return;
+  var modal = document.getElementById('infoMenuModal');
+  if(!modal){
+    modal = document.createElement('div');
+    modal.id = 'infoMenuModal';
+    modal.style.cssText = 'position:fixed !important; inset:0 !important; background:rgba(0,0,0,.6) !important; z-index:1000005 !important; display:flex !important; align-items:center !important; justify-content:center !important; padding:16px !important;';
+    modal.onclick = function(e){ if(e.target===modal) modal.style.display='none'; };
+    modal.innerHTML = '<div style="background:#fff !important; width:100% !important; max-width:420px !important; border-radius:18px !important; padding:20px !important; max-height:85vh !important; overflow-y:auto !important;"><div style="display:flex !important; justify-content:space-between !important; align-items:center !important;"><h3 id="infoMenuJudul" style="margin:0 !important;"></h3><button onclick="document.getElementById(\'infoMenuModal\').style.display=\'none\'" style="border:none !important; background:#eee !important; width:32px !important; height:32px !important; border-radius:50% !important;">✕</button></div><div id="infoMenuIsi" style="font-size:14px !important; line-height:1.6 !important; color:#444 !important; margin-top:12px !important;"></div><a href="https://wa.me/6281285767528" target="_blank" style="display:block !important; text-align:center !important; background:#25d366 !important; color:#fff !important; padding:12px !important; border-radius:999px !important; text-decoration:none !important; font-weight:700 !important; margin-top:16px !important;">Chat WA →</a></div>';
+    document.body.appendChild(modal);
+  }
+  document.getElementById('infoMenuJudul').textContent = d.j;
+  document.getElementById('infoMenuIsi').innerHTML = d.isi;
+  modal.style.display = 'flex';
+  // Tutup hamburgernya biar popup keliatan
+  var overlay = document.getElementById('menuOverlay');
+  if(overlay) overlay.click();
+  var menu = document.getElementById('navMenu');
+  if(menu) menu.style.display = 'none';
+  setTimeout(function(){ if(menu) menu.style.display = ''; }, 100);
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a');
+  if(!a) return;
+  var teks = (a.textContent || '').trim().toLowerCase();
+  var kunci = null;
+  if(teks === 'about' || teks.includes('about us')) kunci = 'about';
+  else if(teks === 'contact' || teks.includes('contact us')) kunci = 'contact';
+  else if(teks.includes('privacy')) kunci = 'privacy';
+  else if(teks.includes('terms') || teks.includes('syarat')) kunci = 'terms';
+  else if(teks.includes('disclaimer')) kunci = 'disclaimer';
+  else if(teks === 'faq') kunci = 'faq';
+  else if(teks.includes('bantuan') || teks === 'help') kunci = 'bantuan';
+  if(kunci){
+    e.preventDefault();
+    e.stopPropagation();
+    bukaInfoMenuFix(kunci);
+  }
+}, true);
+</script>
+<script>
+// GANTI TOTAL LINK ABOUT / CONTACT JADI POPUP - VERSI PAKSA
+function paksaLinkJadiPopup(){
+  document.querySelectorAll('a').forEach(function(a){
+    var teks = (a.textContent || '').trim().toLowerCase();
+    var kunci = null;
+    if(teks === 'about' || teks === 'about us') kunci = 'about';
+    else if(teks === 'contact' || teks === 'contact us') kunci = 'contact';
+    else if(teks.includes('privacy')) kunci = 'privacy';
+    else if(teks.includes('terms')) kunci = 'terms';
+    else if(teks.includes('disclaimer')) kunci = 'disclaimer';
+    else if(teks === 'faq') kunci = 'faq';
+    else if(teks === 'bantuan' || teks === 'help') kunci = 'bantuan';
+    if(!kunci) return;
+    if(a.dataset.jadiPopup) return;
+    a.dataset.jadiPopup = '1';
+    // Hapus href aslinya biar gak bisa pindah halaman
+    a.removeAttribute('href');
+    a.style.cursor = 'pointer';
+    a.onclick = function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      bukaInfoMenuFix(kunci);
+      return false;
+    };
+  });
+}
+setInterval(paksaLinkJadiPopup, 500);
+</script>
+<script>
+// BLOKIR PINDAH HALAMAN ABOUT / CONTACT DLL
+(function(){
+  var kunciDariUrl = function(url){
+    url = (url||'').toLowerCase();
+    if(url.includes('about')) return 'about';
+    if(url.includes('contact')) return 'contact';
+    if(url.includes('privacy')) return 'privacy';
+    if(url.includes('terms')) return 'terms';
+    if(url.includes('disclaimer')) return 'disclaimer';
+    if(url.includes('faq')) return 'faq';
+    if(url.includes('bantuan') || url.includes('help')) return 'bantuan';
+    return null;
+  };
+  // Cegat pushState / replaceState (cara web pindah halaman tanpa reload)
+  var pushAsli = history.pushState;
+  history.pushState = function(){
+    var k = kunciDariUrl(arguments[2] || '');
+    if(k){
+      bukaInfoMenuFix(k);
+      return;
+    }
+    return pushAsli.apply(this, arguments);
+  };
+  var replaceAsli = history.replaceState;
+  history.replaceState = function(){
+    var k = kunciDariUrl(arguments[2] || '');
+    if(k){
+      bukaInfoMenuFix(k);
+      return;
+    }
+    return replaceAsli.apply(this, arguments);
+  };
+  // Cegat klik apapun yang mau pindah ke halaman itu
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('a, div, li, span, button');
+    if(!el) return;
+    var href = el.getAttribute('href') || el.getAttribute('data-href') || '';
+    var teks = (el.textContent || '').trim().toLowerCase();
+    var k = kunciDariUrl(href);
+    if(!k){
+      if(teks === 'about' || teks === 'about us') k = 'about';
+      else if(teks === 'contact' || teks === 'contact us') k = 'contact';
+      else if(teks.includes('privacy')) k = 'privacy';
+      else if(teks.includes('terms')) k = 'terms';
+      else if(teks.includes('disclaimer')) k = 'disclaimer';
+      else if(teks === 'faq') k = 'faq';
+      else if(teks === 'bantuan' || teks === 'help') k = 'bantuan';
+    }
+    if(k){
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      bukaInfoMenuFix(k);
+      return false;
+    }
+  }, true);
+})();
+</script>
+<script>
+// FIX ABOUT / CONTACT DLL - 1 SCRIPT FULL
+var ISI_MENU_FIX = {
+  'about': {j:'About Us', isi:'<b>Bodo-Box</b> adalah brand yang jujur, asli, dan berani tampil beda. Kami bikin stiker, aksesoris, dan produk kreatif dengan kualitas yang kami pakai sendiri.<br><br>Prinsip kami: <b>Honesty • Transparency • Integrity.</b><br><br>Kami bukan reseller abal-abal. Semua produk dikurasi, dicek, dan dikirim dengan packing yang aman.'},
+  'contact': {j:'Contact Us', isi:'<b>Bodo-Box</b><br>Cisarua, West Java, Indonesia<br><br><a href="https://wa.me/6281285767528" target="_blank" style="color:#111">📞 WA: 0812-8576-7528</a><br><a href="https://instagram.com/bodo.box" target="_blank" style="color:#111">📷 IG: @bodo.box</a><br><a href="https://facebook.com/bodobox" target="_blank" style="color:#111">🟦 FB: @bodobox</a><br><a href="https://tiktok.com/@bodo_box" target="_blank" style="color:#111">🎵 TikTok: @bodo_box</a><br><a href="https://youtube.com/@BodoBox" target="_blank" style="color:#111">▶️ YT: @BodoBox</a>'},
+  'privacy': {j:'Privacy Policy', isi:'Data yang kami kumpulkan (nama, no WA, alamat) <b>hanya dipakai untuk proses pesanan dan pengiriman</b>.<br><br>Kami tidak menjual, tidak membagikan, dan tidak menyalahgunakan data kamu ke pihak lain.'},
+  'terms': {j:'Syarat & Ketentuan', isi:'1. Dengan order di Bodo-Box, kamu setuju dengan harga & deskripsi produk.<br>2. Pesanan diproses setelah pembayaran terkonfirmasi (kecuali COD).<br>3. Pembatalan max 1 jam setelah order.<br>4. Komplain wajib sertakan video unboxing.<br>5. Bodo-Box berhak membatalkan order jika terindikasi penipuan.'},
+  'disclaimer': {j:'Disclaimer', isi:'Semua produk di Bodo-Box adalah produk original.<br><br>Warna di foto bisa sedikit berbeda karena cahaya dan layar HP.<br><br>Harga dan stok bisa berubah sewaktu-waktu.'},
+  'faq': {j:'FAQ', isi:'<b>1. Gimana cara order?</b><br>Pilih produk > + Keranjang > Checkout > QRIS / DANA / COD > Buat Pesanan via WA.<br><br><b>2. Pengiriman berapa lama?</b><br>1-3 hari kerja setelah pembayaran.<br><br><b>3. Bisa COD?</b><br>Bisa.<br><br><b>4. Barang cacat?</b><br>Kirim video unboxing ke WA max 1x24 jam.'},
+  'bantuan': {j:'Bantuan', isi:'Butuh bantuan? Hubungi:<br><br>💬 WA: 0812-8576-7528<br>📸 IG: @bengong.id12<br><br>Jam operasional: Setiap hari 08.00 - 21.00 WIB.'}
+};
+function bukaInfoMenuFix(kunci){
+  var d = ISI_MENU_FIX[kunci]; if(!d) return;
+  var modal = document.getElementById('infoMenuModal');
+  if(!modal){
+    modal = document.createElement('div');
+    modal.id = 'infoMenuModal';
+    modal.style.cssText = 'position:fixed !important; inset:0 !important; background:rgba(0,0,0,.6) !important; z-index:1000005 !important; display:flex !important; align-items:center !important; justify-content:center !important; padding:16px !important;';
+    modal.onclick = function(e){ if(e.target===modal) modal.style.display='none'; };
+    modal.innerHTML = '<div style="background:#fff !important; width:100% !important; max-width:420px !important; border-radius:18px !important; padding:20px !important; max-height:85vh !important; overflow-y:auto !important;"><div style="display:flex !important; justify-content:space-between !important; align-items:center !important;"><h3 id="infoMenuJudul" style="margin:0 !important;"></h3><button onclick="document.getElementById(\'infoMenuModal\').style.display=\'none\'" style="border:none !important; background:#eee !important; width:32px !important; height:32px !important; border-radius:50% !important;">✕</button></div><div id="infoMenuIsi" style="font-size:14px !important; line-height:1.6 !important; color:#444 !important; margin-top:12px !important;"></div><a href="https://wa.me/6281285767528" target="_blank" style="display:block !important; text-align:center !important; background:#25d366 !important; color:#fff !important; padding:12px !important; border-radius:999px !important; text-decoration:none !important; font-weight:700 !important; margin-top:16px !important;">Chat WA →</a></div>';
+    document.body.appendChild(modal);
+  }
+  document.getElementById('infoMenuJudul').textContent = d.j;
+  document.getElementById('infoMenuIsi').innerHTML = d.isi;
+  modal.style.display = 'flex';
+}
+function kunciDariKlik(el){
+  var href = (el.getAttribute && (el.getAttribute('href')||'')) || '';
+  var teks = (el.textContent || '').trim().toLowerCase();
+  var gab = (href + ' ' + teks).toLowerCase();
+  if(gab.includes('about')) return 'about';
+  if(gab.includes('contact')) return 'contact';
+  if(gab.includes('privacy')) return 'privacy';
+  if(gab.includes('terms')) return 'terms';
+  if(gab.includes('disclaimer')) return 'disclaimer';
+  if(gab.includes('faq')) return 'faq';
+  if(teks === 'bantuan' || teks === 'help' || gab.includes('bantuan')) return 'bantuan';
+  return null;
+}
+// 1. Cegat klik
+document.addEventListener('click', function(e){
+  var el = e.target.closest('a, div, li, button, span');
+  if(!el) return;
+  var k = kunciDariKlik(el);
+  if(k){
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    bukaInfoMenuFix(k);
+    return false;
+  }
+}, true);
+// 2. Blokir pindah halaman via history
+var pushAsli = history.pushState;
+history.pushState = function(){ var k = kunciDariKlik({getAttribute:function(){return arguments[2]||''}, textContent: arguments[2]||''}); if(k){ bukaInfoMenuFix(k); return; } return pushAsli.apply(this, arguments); };
+var replaceAsli = history.replaceState;
+history.replaceState = function(){ var k = kunciDariKlik({getAttribute:function(){return arguments[2]||''}, textContent: arguments[2]||''}); if(k){ bukaInfoMenuFix(k); return; } return replaceAsli.apply(this, arguments); };
+// 3. Hapus href About/Contact biar gak bisa pindah
+setInterval(function(){
+  document.querySelectorAll('a').forEach(function(a){
+    var k = kunciDariKlik(a);
+    if(k && !a.dataset.jadiPopup){
+      a.dataset.jadiPopup = '1';
+      a.removeAttribute('href');
+      a.style.cursor = 'pointer';
+      a.onclick = function(e){ e.preventDefault(); e.stopPropagation(); bukaInfoMenuFix(k); return false; };
+    }
+  });
+}, 500);
+</script>
+<script>
+// TESTIMONI VIDEO - NARIK DARI ADMIN LARAVEL
+async function loadTestimoni(){
+  try{
+    const res = await fetch('https://admin.bodo-box.com/api/testimoni');
+    const data = await res.json();
+    const videos = (Array.isArray(data)?data:[]).filter(v=> (v.status||'live')==='live');
+    if(!videos.length) return;
+
+    // Cari section testimoni yang udah ada
+    let section = [...document.querySelectorAll('section,div')].find(el=> el.innerText && el.innerText.includes('TESTIMONI') && el.innerText.length < 2000);
+    if(!section){
+      const katalog = document.getElementById('katalog') || document.body;
+      section = document.createElement('div');
+      section.id = 'testimoniSection';
+      section.style.cssText = 'padding:30px 16px !important; text-align:center !important;';
+      section.innerHTML = '<h2 style="font-size:22px !important; margin-bottom:16px !important;">⭐ TESTIMONI ⭐</h2><div id="testimoniList"></div>';
+      katalog.parentNode.insertBefore(section, katalog.nextSibling);
+    }
+    let list = document.getElementById('testimoniList') || section;
+    list.innerHTML = videos.map(v=>{
+      const src = v.url || ('https://admin.bodo-box.com/storage/' + v.file);
+      const nama = (v.raw && v.raw.nama_buyer) ? v.raw.nama_buyer : (v.nama || 'Buyer');
+      return '<div style="background:#fff !important; border-radius:16px !important; overflow:hidden !important; margin:0 auto 16px auto !important; max-width:400px !important; box-shadow:0 2px 10px rgba(0,0,0,.1) !important;"><video src="'+src+'" controls playsinline preload="metadata" style="width:100% !important; display:block !important; background:#000 !important;"></video><p style="padding:12px !important; margin:0 !important; font-weight:700 !important; text-align:left !important;">'+nama+' ⭐⭐⭐⭐⭐</p></div>';
+    }).join('');
+  }catch(e){ console.log('testimoni gagal', e); }
+}
+loadTestimoni();
+</script>
+<div id="popupAbout" style="position:fixed!important;inset:0!important;background:rgba(0,0,0,.6)!important;z-index:1000005!important;display:none!important;align-items:center!important;justify-content:center!important;padding:16px!important;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff!important;width:100%!important;max-width:520px!important;border-radius:20px!important;padding:8px!important;max-height:85vh!important;overflow-y:auto!important;">
+    <section style="background:#0a1a12;color:#f5ecd7;padding:35px 20px;margin:20px 12px;border-radius:20px;font-family:Georgia,serif;text-align:center;">
+      <div style="font-size:12px;letter-spacing:4px;color:#b8d8c0;">KENAPA KAMI ADA</div>
+      <h2 style="font-size:28px;line-height:1.2;margin:12px 0;">BUANG KARBONMU,<br>DAPATKAN OKSIGENMU.</h2>
+      <div style="width:50px;height:2px;background:#f5ecd7;margin:15px auto;"></div>
+      <div style="font-size:15px;line-height:1.8;text-align:left;max-width:600px;margin:0 auto;">
+      <p>Kamu pikir kamu hidup di masa kini? Salah.</p>
+    <p>Cahaya matahari yang kamu rasakan siang ini adalah cahaya 8 menit yang lalu. Bintang yang kamu lihat malam ini adalah cahaya 1000 tahun yang lalu. Bahkan napas yang kamu hirup barusan adalah oksigen yang dibuat pohon 10 tahun yang lalu.</p>
+    <p>Semua yang kamu lihat, dengar, dan rasakan adalah produk masa lalu. Kita semua sedang berdiri di museum masa lalu yang masih hidup.</p>
+    <p>Lalu kamu siapa? Kamu adalah satu-satunya produk baru di alam semesta ini. Bayi yang lahir hari ini, ide yang muncul hari ini, pohon yang kamu tanam hari ini — itulah masa kini.</p>
+    <p>Jadi untuk apa mesin waktu kembali ke belakang? Film Interstellar sibuk mencari cara pulang ke masa lalu. Kami di BODO-BOX sibuk bertanya: masa depan itu seperti apa?</p>
+    <p>Kami tidak menjual sertifikat karbon.<br>Kami tidak menjual rasa bersalah.</p>
+    <p style="text-align:center; font-weight:700; font-size:17px; margin:15px 0;">Kami menanam mesin waktu.</p>
+    <p>Satu pohon Baobab yang kamu tanam hari ini akan hidup 1000 tahun. Kamu akan mati, kami akan mati, tapi dia masih di sana — memberi oksigen untuk 5 keluarga, untuk anak cucumu, untuk orang yang belum lahir.</p>
+    <p>Kamu tidak perlu wormhole ala Kip Thorne untuk bicara dengan masa depan. Cukup tanam satu pohon. Dan masa depan akan menghirup pesanmu.</p>
+        <div style="text-align:center;"><b>BODO-BOX</b><br><small>Honesty. Transparency. Integrity.</small></div>
+      </div>
+    </section>
+    <div style="text-align:center;padding:0 0 16px;"><button onclick="document.getElementById('popupAbout').style.display='none'" style="background:#0a1a12;color:#fff;border:none;padding:12px 28px;border-radius:30px;font-weight:700;cursor:pointer;">TUTUP</button></div>
+  </div>
+</div>
+<script>
+function bukaPopupAbout(){ var p=document.getElementById('popupAbout'); if(p) p.style.display='flex'; }
+</script>
+<script>
+// FIX MITRA NYANGKUT - pindahin Mitra keluar dari parent yang ke-hide
+(function(){
+  var m = document.getElementById('mitra');
+  var b = document.getElementById('beranda');
+  if(m && b && m.parentElement !== b.parentElement){
+    b.parentElement.appendChild(m);
+  }
+})();
+</script>
+<script>
+// gridProduk cuma boleh nongol di Beranda doang
+function aturGridProduk(){
+  var g = document.getElementById('gridProduk');
+  if(!g) return;
+  var beranda = document.getElementById('beranda');
+  var lagiDiBeranda = beranda && (beranda.classList.contains('active') || beranda.style.display !== 'none');
+  // kalo section lain yang aktif (katalog/trans/mitra/dll), sembunyiin
+  var sectionLainAktif = document.querySelector('.section.active');
+  var idAktif = sectionLainAktif ? sectionLainAktif.id : '';
+  if(idAktif && idAktif !== 'beranda' && idAktif !== ''){
+    g.style.display = 'none';
+  } else {
+    g.style.display = 'grid';
+  }
+}
+setInterval(aturGridProduk, 500);
+// Ilangin + Keranjang CUMA dari kartu iklan, produk tetep ada
+document.querySelectorAll('button').forEach(function(b){
+  var t = (b.getAttribute('onclick')||'') + ' ' + (b.textContent||'');
+  if(t.indexOf('tambahKeranjang')>-1 && (t.indexOf('Banner')>-1 || t.indexOf('KATALOG')>-1 || t.indexOf('Iklan')>-1 || t.indexOf('TRANSPARENCY')>-1 || t.indexOf('REAL-TIME')>-1 || t.indexOf('MITRA')>-1 || t.indexOf('SELLER')>-1)){
+    b.style.display = 'none';
+  }
+});
+</script>
+<script>
+[['ikBayar','qrisBox'],['ikBayarK','qrisBoxK'],['ikBayarRT','qrisBoxRT'],['ikBayarMitra','qrisBoxMitra'],['ikBayarTrans','qrisBoxTrans'],['ikBayarSeller','qrisBoxSeller']].forEach(function(p){
+  var sel = document.getElementById(p[0]);
+  var box = document.getElementById(p[1]);
+  if(!sel || !box) return;
+  sel.addEventListener('change', function(){
+    box.style.display = this.value.indexOf('QRIS') > -1 ? 'block' : 'none';
+  });
+});
+</script>
+<script>
+// Tombol Download QRIS di semua kotak QRIS
+document.querySelectorAll('[id^="qrisBox"]').forEach(function(box){
+  if(box.querySelector('.btn-download-qris')) return;
+  var img = box.querySelector('img');
+  var btn = document.createElement('a');
+  btn.className = 'btn-download-qris';
+  btn.textContent = '⬇️ Download QRIS';
+  btn.style.cssText = 'display:inline-block;margin-top:10px;background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;';
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    var src = img ? (img.currentSrc || img.src) : 'qris.jpeg';
+    var a = document.createElement('a');
+    a.href = src;
+    a.download = 'QRIS-Bodo-Box.jpg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+  box.appendChild(btn);
+});
+</script>
+<script>
+// OVERRIDE filterKatalog - YANG INI YANG MENANG
+function filterKatalog(el){
+  var sumber = (window.produkList || []).slice();
+  var cariEl = document.getElementById('cariKatalog');
+  var q = cariEl ? (cariEl.value || '').toLowerCase() : '';
+  var sel = el || document.getElementById('urutKatalog');
+  var urut = sel ? sel.value : 'default';
+  function angkaHarga(p){
+    return parseInt(String(p.harga || 0).replace(/[^0-9]/g, '') || 0);
+  }
+  var list = sumber.filter(function(p){
+    var okNama = (p.nama || '').toLowerCase().indexOf(q) > -1;
+    var h = angkaHarga(p);
+    var okHarga = true;
+    var hf = window.hargaFilterAktif || 'semua';
+if(hf === 'murah') okHarga = h < 100000;
+if(hf === 'sedang') okHarga = h >= 100000 && h <= 300000;
+if(hf === 'mahal') okHarga = h > 300000;
+    return okNama && okHarga;
+  });
+  if(urut === 'murah') list.sort(function(a,b){ return angkaHarga(a) - angkaHarga(b); });
+  if(urut === 'mahal') list.sort(function(a,b){ return angkaHarga(b) - angkaHarga(a); });
+  if(urut === 'nama') list.sort(function(a,b){ return (a.nama||'').localeCompare(b.nama||''); });
+  var grid = document.getElementById('gridKatalog');
+  if(grid) grid.innerHTML = list.length ? list.map(kartuProduk).join('') : '<div class="empty" style="grid-column:1/-1;">Produk tidak ditemukan / Belum ada produk.</div>';
+  var hasil = document.getElementById('hasilKatalog');
+  if(hasil) hasil.innerText = 'Menampilkan ' + list.length + ' produk';
+}
+</script>
+<script>
+// OVERRIDE setFilterHarga - BIAR NYAMBUNG KE filterKatalog YANG BARU
+var hargaFilterAktif = 'semua';
+function setFilterHarga(val, btn){
+  hargaFilterAktif = val;
+  window.hargaFilterAktif = val;
+  // Pindahin warna active-nya
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  filterKatalog();
+}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+var firebaseConfig = {
+  apiKey: "AIzaSyCpS7IG3qv3YB9PYju_wiJ5tL6tqMYICIM",
+  authDomain: "bodo-box.firebaseapp.com",
+  databaseURL: "https://bodo-box-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bodo-box",
+  storageBucket: "bodo-box.firebasestorage.app",
+  messagingSenderId: "817703776535",
+  appId: "1:817703776535:web:5e56deeb4b926b2aa44752",
+  measurementId: "G-J0PWFDEF4D"
+};
+firebase.initializeApp(firebaseConfig);
+var db = firebase.database();
+var tgl = new Date();
+var keyHari = tgl.getFullYear() + '-' + (tgl.getMonth()+1) + '-' + tgl.getDate();
+var keyBulan = tgl.getFullYear() + '-' + (tgl.getMonth()+1);
+function naik(path){ db.ref('viewer/' + path).transaction(function(v){ return (v||0) + 1; }); }
+if(!sessionStorage.getItem('beranda_dihitung')){
+  sessionStorage.setItem('beranda_dihitung','1');
+  naik('total');
+  naik('hari/' + keyHari);
+  naik('bulan/' + keyBulan);
+  naik('minggu/' + keyMinggu);
+  naik('tahun/' + tgl.getFullYear());
+}
+var onlineRef = db.ref('viewer/online').push(true);
+onlineRef.onDisconnect().remove();
+db.ref('viewer/online').on('value', function(snap){
+  var el = document.getElementById('onlineNow');
+  if(el) el.textContent = snap.numChildren();
+});
+db.ref('viewer').on('value', function(snap){
+  var v = snap.val()||{};
+  var hari = (v.hari && v.hari[keyHari]) || 0;
+  var bulan = (v.bulan && v.bulan[keyBulan]) || 0;
+  var minggu = (v.minggu && v.minggu[keyMinggu]) || 0;
+  document.querySelectorAll('.statbox').forEach(function(box){
+    var label = (box.querySelector('small')||{}).textContent||'';
+    var b = box.querySelector('b'); if(!b) return;
+    if(label.indexOf('Hari Ini') > -1) b.textContent = hari;
+    if(label.indexOf('Bulan') > -1) b.textContent = bulan;
+    if(label.indexOf('Minggu') > -1) b.textContent = minggu;
+    if(label.indexOf('Tahun') > -1) b.textContent = v.tahun ? (v.tahun[tgl.getFullYear()]||0) : 0;
+    if(label.indexOf('Total') > -1) b.textContent = v.total||0;
+  });
+});
+</script>
+<script>
+// LIVE KATALOG - versi klik menu, ga pake deteksi layar
+(function(){
+  if(typeof db === 'undefined'){ console.log('db belum ada'); return; }
+  var katalogOnlineRef = null;
+  var sudahDihitung = sessionStorage.getItem('katalog_dihitung');
+  db.ref('katalog/total').on('value', function(snap){
+  var vk = document.getElementById('view-katalog');
+  if(vk) vk.textContent = snap.val()||0;
+});
+
+  function tulisOnline(n){
+    document.querySelectorAll('.statbox').forEach(function(box){
+      var label = (box.querySelector('small')||{}).textContent||'';
+      if(label.indexOf('Lagi Liat Katalog') > -1){
+        var b = box.querySelector('b'); if(b) b.textContent = n + ' orang';
+      }
+    });
+    console.log('Lagi Liat Katalog:', n);
+  }
+
+  function masukKatalog(){
+    if(!sudahDihitung){
+      sudahDihitung = '1';
+      sessionStorage.setItem('katalog_dihitung', '1');
+      var tgl = new Date();
+      var keyHari = tgl.getFullYear() + '-' + (tgl.getMonth()+1) + '-' + tgl.getDate();
+      db.ref('katalog/total').transaction(function(v){ return (v||0) + 1; });
+      db.ref('katalog/hari/' + keyHari).transaction(function(v){ return (v||0) + 1; });
+    }
+    if(!katalogOnlineRef){
+      katalogOnlineRef = db.ref('katalog/online').push(true);
+      katalogOnlineRef.onDisconnect().remove();
+    }
+  }
+
+  function keluarKatalog(){
+    if(katalogOnlineRef){ katalogOnlineRef.remove(); katalogOnlineRef = null; }
+  }
+
+  db.ref('katalog/online').on('value', function(snap){ tulisOnline(snap.numChildren()); });
+  db.ref('katalog').on('value', function(snap){
+    var v = snap.val()||{};
+    var tgl = new Date();
+    var keyHari = tgl.getFullYear() + '-' + (tgl.getMonth()+1) + '-' + tgl.getDate();
+    var hari = (v.hari && v.hari[keyHari]) || 0;
+    document.querySelectorAll('.statbox').forEach(function(box){
+      var label = (box.querySelector('small')||{}).textContent||'';
+      var b = box.querySelector('b'); if(!b) return;
+      if(label.indexOf('Hari Ini Buka Katalog') > -1) b.textContent = hari;
+      if(label.indexOf('Total Dilihat') > -1){
+  var sum = 0;
+  if(v.hari){ Object.keys(v.hari).forEach(function(k){ sum += v.hari[k]||0; }); }
+  b.textContent = sum;
+}
+    });
+  });
+
+  // Kalo klik yang tulisannya KATALOG = masuk, klik BERANDA / yang lain = keluar
+  document.addEventListener('click', function(e){
+    var t = (e.target.textContent||'').toUpperCase();
+    var btn = e.target.closest('button, a');
+    var bt = btn ? (btn.textContent||'').toUpperCase() : '';
+    if(t.indexOf('KATALOG') > -1 || bt.indexOf('KATALOG') > -1){
+      masukKatalog();
+    } else if(t.indexOf('BERANDA') > -1 || bt.indexOf('BERANDA') > -1){
+      keluarKatalog();
+    }
+  });
+})();
+</script>
+</body>
+</html>
